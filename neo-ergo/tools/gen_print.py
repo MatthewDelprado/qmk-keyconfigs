@@ -65,7 +65,7 @@ for i in range(12): BASIC[0x3a + i] = f'F{i+1}'
 SPECIAL = {0x7c00:'Boot', 0x7013:'NKRO', 0x7820:'RGB', 0x7821:'Effect +', 0x7822:'Effect −', 0x7823:'Hue +', 0x7824:'Hue −',
  0x7825:'Sat +', 0x7826:'Sat −', 0x7827:'Bri +', 0x7828:'Bri −', 0x7829:'Speed +', 0x782a:'Speed −'}
 UNSH = {'1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*','9':'(','0':')','-':'_','=':'+','[':'{',']':'}','\\':'|',';':':',"'":'"','`':'~',',':'<','.':'>','/':'?'}
-NAMES = {1:'Nav', 2:'Fn', 3:'Lighting'} if MODE == 'master' else {1:'L1', 2:'L2', 3:'L3'}
+NAMES = {1:'Nav', 2:'Fn', 3:'Lighting'} if MODE == 'master' else {1:'Nav', 2:'Symbols', 3:'System'} if MODE == 'symbols' else {1:'L1', 2:'L2', 3:'L3'}
 # The master has Nav on 1 and Fn on 2; the old keymap's Fn-like layer was 1, so compare across that swap.
 CMP_LAYER = [0, 2, 1, 3] if MODE == 'master' else [0, 1, 2, 3]
 def mods(m):
@@ -133,6 +133,17 @@ if MODE == 'master':
 symbols on Fn with mirrored brackets, HHKB arrows on Fn, media on Fn's top row and right edge, numpad on Nav. Both Space halves hold Nav; with one held, the other is Backspace on a tap and Fn on a hold (Fn is the higher layer, so it wins over Nav).
 Neo Ergo extras, kept as they are now: the left column (Vol +, Vol −, ⏯ that holds Fn, Fn), ⌃ bottom-left, the right-hand B, and ← (hold ⌥) and → (hold ⌃) bottom-right.
 Lighting drives the underglow (rgblight) with the same key spots as the master, plus NKRO on G. VIA can't set Flow Tap, so the home row mods run on this firmware's tapping term.'''
+elif MODE == 'symbols':
+    head = 'Neo Ergo · Symbols branch'
+    body = (board(0, 'Base', 'always on', {})
+            + board(2, 'Symbols', 'hold both Space halves, or hold Space then Caps or Enter', {(4, 6): 'Space', (4, 7): 'Space'})
+            + board(1, 'Nav', 'hold either Space', {(4, 6): 'Space'})
+            + board(3, 'System', 'hold Fn (right of Right Shift, or either Fn on the left column)', {(3, 14): 'Fn'}))
+    notes = '''<b>Small text</b> is the hold action; the corner legend is what Shift + that key types. Dashed keys pass through to Base.
+<b>Orange outline</b> = changed from the master keymap that was on the board before. The old Fn layer is split in two:
+<b>Symbols</b> keeps every symbol where it was (~ moves from Caps to ;) and is reached with both Space halves (one holds Nav, the other taps Backspace and holds Symbols), or by holding Space and then Caps or Enter, which still tap Enter.
+<b>System</b> has the rest of the old Fn (F-keys, media, Ins, Del, the HHKB arrows on [ ; ' /, ⏭ ⏮ on the left column) plus the underglow, which drops one row so the F-keys keep the number row. Every Fn key holds System.
+VIA can't set Hold On Other Key Press, so hold Caps or Enter a moment before the symbol, or a quick chord can type Enter.'''
 else:
     head = 'Neo Ergo · current keymap'
     body = ''.join(board(l, ['Base', 'Layer 1', 'Layer 2', 'Layer 3'][l], '', {}) for l in range(4))

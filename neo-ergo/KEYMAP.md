@@ -13,8 +13,20 @@ Edited live over VIA with the tools in `../qk-alice/tools` (VID=0x4e45 PID=0x455
 - `neo-ergo-matt-target.json`: the master keymap, built by `tools/build_master.py` (proposal: `PROPOSAL.pdf`).
   On the board since 2026-11-26; current readback in `backup/neo-ergo-via-master-2026-11-27.json` (picture: `KEYMAP.pdf`,
   orange = changed from the old keymap). The 2026-11-26 readback is the first version, before Nav and Fn swapped.
+- **On the board since 2026-11-29: the Symbols branch** (`neo-ergo-symbols-target.json`, built by `tools/build_symbols.py`
+  from the board's own dump). Readback in `backup/neo-ergo-via-symbols-2026-11-29.json`, picture `KEYMAP-symbols.pdf`
+  (orange = changed from the master). The master as it was just before is in `backup/neo-ergo-via-before-symbols-2026-11-29.json`;
+  put it back with `node ../qk-alice/tools/apply.cjs ../../neo-ergo/backup/neo-ergo-via-before-symbols-2026-11-29.json`.
 
-Layers: 0 Base, 1 Nav (hold either Space half), 2 Fn (key right of Right Shift, or the left column's bottom two keys),
+Layers in the Symbols branch (now on the board): 0 Base, 1 Nav, 2 Symbols, 3 System.
+- Symbols: the old Fn symbols in the same spots, with ~ moved from Caps to ;. Reached by holding both Space halves, or
+  by holding Space and then Caps or Enter. On Nav, Caps and Enter still tap Enter; hold them a moment before the symbol,
+  because plain VIA can't set Hold On Other Key Press.
+- System: the rest of the old Fn (F-keys, media, Ins, Del, the HHKB arrows, ⏭ ⏮ on the left column) plus the
+  underglow, one row lower than before: Effect, Hue and RGB on Q–T, Bri on A S, Sat on D F, NKRO on G, Speed on J K.
+  Every Fn key holds it: the 1u Fn, the left column's ⏯ (still taps ⏯) and its Fn. Fn + Space does nothing now.
+
+Before 2026-11-29 (the master): Layers: 0 Base, 1 Nav (hold either Space half), 2 Fn (key right of Right Shift, or the left column's bottom two keys),
 3 Lighting (Fn + Space). With one Space half held for Nav, the other half is Backspace on a tap and Fn on a hold.
 Nav sits below Fn on purpose: when both are on, the higher layer wins, so holding both halves gives the whole Fn layer.
 To repeat Backspace from Nav, tap the other half and then hold it (or hold the Backspace at Nav's top left).
