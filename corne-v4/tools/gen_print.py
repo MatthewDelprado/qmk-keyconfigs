@@ -47,8 +47,8 @@ for i in range(12): BASIC[0x3a + i] = f'F{i+1}'
 SPECIAL = {0x7c00:'Boot', 0x7c77:'Lower', 0x7c78:'Raise', 0x7820:'RGB', 0x7821:'Effect +', 0x7822:'Effect −', 0x7823:'Hue +', 0x7824:'Hue −',
  0x7825:'Sat +', 0x7826:'Sat −', 0x7827:'Bri +', 0x7828:'Bri −', 0x7829:'Speed +', 0x782a:'Speed −'}
 UNSH = {'1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*','9':'(','0':')','-':'_','=':'+','[':'{',']':'}','\\':'|',';':':',"'":'"','`':'~',',':'<','.':'>','/':'?'}
-MACRO = {0x7700: '⌘ ⌘', 0x7701: '⇧ ⇧'} if MODE == 'split' else {}
-NAMES = {1:'Nav', 2:'Fn', 3:'Lighting'} if MODE in ('master', 'split') else {1:'L1', 2:'L2', 3:'L3', 4:'L4', 5:'L5'}
+MACRO = {0x7700: '⌘ ⌘', 0x7701: '⇧ ⇧'} if MODE in ('split', 'symbols') else {}
+NAMES = {1:'Nav', 2:'Fn', 3:'Lighting'} if MODE in ('master', 'split') else {1:'Nav', 2:'Symbols', 3:'System'} if MODE == 'symbols' else {1:'L1', 2:'L2', 3:'L3', 4:'L4', 5:'L5'}
 def mods(m):
     if m & 0x0f == 0x0f: return 'Hyper'
     return ''.join(s for b, s in ((1,'⌃'),(2,'⇧'),(4,'⌥'),(8,'⌘')) if m & b)
@@ -118,6 +118,16 @@ Same letters, mods and layers as the master, except the thumbs and the Nav clust
 The outer thumbs are Vial macros 0 and 1: one press taps left ⌘ (or left ⇧) twice, 20 ms apart, for double-tap hotkeys. They don't hold as modifiers;
 the home row mods do that. Fn is held on the Enter thumb, and Fn + the Backspace thumb opens lighting. On Nav the inner thumbs are Backspace, the other Space thumb is Backspace on a tap and Fn on a hold, and right outer is “.”.
 The standard thumbs (⌥ ⌘ Space | Space Fn ⌘, closest to the other boards) are kept in corne-v4-matt-target-standard-thumbs.json.'''
+elif MODE == 'symbols':
+    head = 'Corne v4 · Symbols branch, split thumbs'
+    body = (board(0, 'Base', 'always on', {})
+            + board(2, 'Symbols', 'hold the Enter thumb, or both middle thumbs', {(7, 5): 'Enter'})
+            + board(1, 'Nav', 'hold either middle thumb (Space)', {(3, 4): 'Space'})
+            + board(3, 'System', 'hold the Enter thumb, then the Backspace thumb', {(7, 5): 'Enter', (3, 5): 'Bksp'}))
+    notes = '''<b>Small text</b> is the hold action; the corner legend is what Shift + that key types. Dashed keys pass through to Base.
+The Symbols branch (2026-11-29) splits the old Fn layer: <b>Symbols</b> keeps every symbol where it was (~ moves from the left outer key to ;), and <b>System</b> is the old Lighting plus the arrows, Vol + and Mute.
+The Enter thumb still holds Symbols: on the other boards Fn holds System, but this is the Corne's best symbol route. Both middle thumbs also reach Symbols (one holds Nav, the other taps Backspace and holds Symbols).
+On Nav, the left outer key and the right outer home key tap Enter and hold Symbols. System is the Enter thumb + the Backspace thumb, where Lighting was; its lighting keys match the other boards: Effect, Hue, RGB on Q–T, Bri on A S, Sat on D F, Speed on J K.'''
 else:
     head = 'Corne v4 · current keymap (as it arrived)'
     held = {1: {(3, 4): 'Lower'}, 2: {(7, 4): 'Raise'}, 3: {(3, 4): 'Lower', (7, 4): 'Raise'}}

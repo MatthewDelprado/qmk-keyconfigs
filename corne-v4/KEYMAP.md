@@ -26,3 +26,17 @@ the higher layer wins, so holding both Space thumbs gives the whole Fn layer. (F
 Split thumbs: Fn is held on the Enter thumb, Nav on either middle thumb, Lighting is Fn + the Backspace thumb. (The left inner thumb was Delete until 2026-11-27, when it was changed to Backspace in Vial.)
 Layers 4 and 5 are the factory ones and nothing reaches them.
 Home row mods run on Vial's tapping term (200 ms); this firmware has no Flow Tap.
+
+## Symbols branch (on the board since 2026-11-29)
+
+The old Fn layer is split in two. Layers: 0 Base, 1 Nav, 2 Symbols, 3 System.
+- **Symbols:** every old Fn symbol in the same spot; ~ moves from the left outer key to ;. Hold the Enter thumb, or both
+  middle thumbs. The Enter thumb stays on Symbols here even though Fn holds System on the other boards: it's the
+  Corne's best symbol route. On Nav, the left outer key and the right outer home key tap Enter and hold Symbols.
+- **System:** the old Lighting plus the arrows (↑ ← → ↓), Vol + and Mute. Enter thumb + Backspace thumb, where Lighting
+  was. Lighting keys match the other boards: Effect, Hue, RGB on Q–T, Bri on A S, Sat on D F, Speed on J K.
+- Built by `tools/build_symbols.py` from the board's own dump into `corne-v4-symbols-target-split-thumbs.json`;
+  readback `backup/corne-v4-vial-symbols-2026-11-29.json`, picture `KEYMAP-symbols.pdf`.
+- The master as it was just before: `backup/corne-v4-vial-before-symbols-2026-11-29.json`. Put it back from
+  `qk-alice/tools` with `VID=0x4653 PID=0x0004 ROWS=8 COLS=7 node apply.cjs ../../corne-v4/backup/corne-v4-vial-before-symbols-2026-11-29.json`.
+- The Layer Overlay app still calls layers 2 and 3 "Fn" and "Lighting" (`corne-v4.profile.json`) until its profile is updated.
