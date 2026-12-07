@@ -20,8 +20,11 @@ Layers: 0 Base, 1 Nav, 2 Symbols, 3 System, the same as the Neo Ergo and the Cor
 - Base: home row mods (A ⇧, S ⌃, D ⌥, F ⌘ / J ⌘, K ⌥, L ⌃, ; ⇧), Esc/Hyper on Caps, Enter/Hyper, G and H Hyper,
   Space taps Space and holds Nav. Right Shift stays Shift (the Neo65 has no key right of it).
 - Nav (hold Space): arrows and Home/End/PgUp/PgDn on the left, numpad on the right, Bksp on Esc, . on right ⌘.
-- Symbols (hold Space, then Caps or Enter): on Nav those two still tap Enter. Hold them a moment before the symbol,
-  because plain VIA can't set Hold On Other Key Press. Caps then Space (the other order) gives Hyper.
+- Symbols (hold Space, then Caps or Enter, or roll the thumb from Space onto the left ⌘): on Nav Caps and Enter still tap Enter.
+  The left ⌘ route is part of the model for every one-Space board since 2026-12-07. Space must go down first: ⌘ first
+  and then Space is still Nav with ⌘ held (for ⌘ + arrows), and both at the same instant counts as ⌘ first.
+  Hold Caps or Enter a moment before the symbol, because plain VIA can't set Hold On Other Key Press. Caps then Space
+  (the other order) gives Hyper.
 - System (hold the key right of ↑, or the right column's ⏯, which still taps ⏯): F-keys, media, Ins, Del, the HHKB
   arrows on [ ; ' /, the arrow keys as ⏮ Vol+ Vol− ⏭, and the board's wireless keys where they were (Tab USB,
   Q W E Bluetooth 1–3, R 2.4G, D battery). Careful: System + Q/W/E/R moves the board off USB.

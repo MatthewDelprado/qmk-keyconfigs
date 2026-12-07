@@ -11,7 +11,8 @@ Matrix (from backup/neo65-core-plus-via-definition.json):
   bottom: ⌃ 5,0 | ⌥ 5,1 | ⌘ 5,2 | Space 5,5 | ⌘ 5,10 | ← 5,13 ↓ 5,14 → 5,15
 
 Layers: 0 Base, 1 Nav, 2 Symbols, 3 System, the same Symbols branch as the Neo Ergo:
-  Nav: hold Space. Symbols: hold Space, then Caps or Enter (they still tap Enter). System: hold the key right of ↑
+  Nav: hold Space. Symbols: hold Space, then Caps or Enter (they still tap Enter), or roll the thumb from Space onto
+  the left ⌘ (Space must go down first; ⌘ then Space is still ⌘ + Nav). System: hold the key right of ↑
   (it held a layer before too), or the right column's ⏯ key. Right Shift stays Shift: the Neo65 has no key right of it.
   System: F-keys, media, Ins, Del, HHKB arrows, plus the board's own wireless keys where they were (Tab USB, Q W E
   Bluetooth 1-3, R 2.4G, D battery).
@@ -72,7 +73,7 @@ nav = neo65([
     [CMD_H, 'Home', '↑', 'End', T, T, '*', '7', '8', '9', '-', T, T, T],
     [ENT_SYM, '←', '↓', '→', T, T, '/', '4', '5', '6', '+', T, ENT_SYM],
     [T, 'PgUp', T, 'PgDn', T, T, '0', '1', '2', '3', '=', T]],
-    [T, T, T, T], [T, T, T, T, '.', T, T, T])
+    [T, T, T, T], [T, T, mo(SYM), T, '.', T, T, T])   # left ⌘ on Nav holds Symbols (the one-Space route, 2026-12-07)
 
 sym = neo65([
     ['`'] + [T] * 14,

@@ -136,12 +136,12 @@ Lighting drives the underglow (rgblight) with the same key spots as the master, 
 elif MODE == 'symbols':
     head = 'Neo65 Core Plus · master keymap, Symbols branch'
     body = (board(0, 'Base', 'always on', {})
-            + board(2, 'Symbols', 'hold Space, then Caps or Enter', {(5, 5): 'Space', (3, 0): 'Caps'})
+            + board(2, 'Symbols', 'hold Space, then Caps, Enter or the left ⌘', {(5, 5): 'Space', (3, 0): 'Caps'})
             + board(1, 'Nav', 'hold Space', {(5, 5): 'Space'})
             + board(3, 'System', 'hold the key right of ↑, or the right column ⏯ key', {(2, 15): 'Fn'}))
     notes = '''<b>Small text</b> is the hold action; the corner legend is what Shift + that key types. Dashed keys pass through to Base.
 <b>Orange outline</b> = changed from the board's old keymap. Same as the master and the Symbols branch on the Neo Ergo: home row mods (A ⇧, S ⌃, D ⌥, F ⌘ / J ⌘, K ⌥, L ⌃, ; ⇧), Hyper on Caps, Enter, G and H,
-Nav on Space (arrows left, numpad right). <b>Symbols</b>: hold Space, then Caps or Enter (tapped, they're still Enter); hold them a moment before the symbol, because plain VIA can't set Hold On Other Key Press.
+Nav on Space (arrows left, numpad right). <b>Symbols</b>: hold Space, then Caps or Enter (tapped, they're still Enter), or roll the thumb from Space onto the left ⌘ (⌘ first and then Space is still ⌘ + Nav); hold them a moment before the symbol, because plain VIA can't set Hold On Other Key Press.
 <b>System</b>: F-keys, media, Ins, Del, the HHKB arrows on [ ; ' /, the arrow keys as ⏮ Vol + Vol − ⏭, and the board's wireless keys where they were (Tab USB, Q W E Bluetooth 1–3, R 2.4G, D battery).
 Right Shift stays Shift; the key right of ↑ holds System instead of a Fn by Right Shift. The right column keeps Vol +, Vol − and ⏯ (which also holds System).'''
 else:
