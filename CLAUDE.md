@@ -11,6 +11,7 @@ Custom QMK keymaps for Matt's keyboards. Source files live here; the QMK firmwar
 | pretty paddy, pretty pad, paddy pad, pizza pad | `pretty-paddy/` | `keyboards/idyllic/pizzapad` | RP2040 (Seeed XIAO) | 3×3 ortho (9 keys) | Sold by MechStock AU. VIA name: "Pizza Pad". |
 | dropbear, dropbear 60, db60 solder, hot rod, pink slip (its HHKB case) | `dropbear60/` | `keyboards/kkatano/bakeneko60` | atmega32u4 (atmel-dfu) | 60% tsangan, split BS + RShift | Shows up as "Bakeneko 60" (USB `0x6A6A:0xCBDC`). Home row mods. Builds a `.hex`, not `.uf2`. |
 | agar, agar mini | `agar-mini/` | none (ZMK, not QMK) | wireless (BLE), MCU not checked | 40% with arrows, split 3u+3u space | KBDfans "Agar Mini BLE (USB)", USB `0x9D5B:0x2561`. Edited live via ZMK Studio; `agar-mini/tools/` scripts read and write it over serial. See `agar-mini/KEYMAP.md`. |
+| alice, alice duo, qk alice | `qk-alice/` | none (Qwertykeys firmware, plain VIA) | wireless split (two halves + pod), MCU not checked | Alice, split 2.25u spaces, split Backspace, Right Shift + Fn | Qwertykeys "QK ALICE", USB `0x4F57:0x4110`, 5×16 matrix, 4 layers, layout options 11. Not in VIA's list: definition in `qk-alice/backup/`. Edited live over VIA with `qk-alice/tools/` (dump.cjs / apply.cjs, also used for the other VIA boards). Firmware 1.0.6, flashing in `qk-alice/FIRMWARE.md`. See `qk-alice/KEYMAP.md`. |
 
 ---
 
