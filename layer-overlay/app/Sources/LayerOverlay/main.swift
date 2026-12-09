@@ -50,10 +50,46 @@ if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "--listen" {
     RunLoop.main.run()
 }
 
+// `LayerOverlay --watch-matrix <board-id> [seconds]` polls a matrix board over VIA and prints the layer it works out.
+var matrixWatcher: MatrixWatcher?
+if CommandLine.arguments.count >= 3, CommandLine.arguments[1] == "--watch-matrix" {
+    guard let p = BoardProfile.bundled().first(where: { $0.id == CommandLine.arguments[2] }) else { exit(1) }
+    let secs = Double(CommandLine.arguments.count > 3 ? CommandLine.arguments[3] : "30") ?? 30
+    var tracker = MatrixLayerTracker(tappingTerm: p.tappingTerm)
+    var km: Keymap?, last = LayerEvent(highest: 0, state: 0), lastDown: [Int] = []
+    let m = MatrixWatcher(profile: p)
+    m.onKeymap = { km = $0; print("keymap: \($0.layers.count) layers") }
+    m.onDown = { down in
+        guard let km else { return }
+        if down != lastDown { print("down:", down.map { "\($0 / km.cols),\($0 % km.cols)" }.joined(separator: " ")); lastDown = down }
+        let e = tracker.update(down: down, at: ProcessInfo.processInfo.systemUptime, keymap: km)
+        if e != last { print("→ layer \(e.highest) (\(p.labeler.layerName(Int(e.highest)))) state \(String(e.state, radix: 2))"); last = e }
+        fflush(stdout)
+    }
+    m.onState = { print("state: \($0)") }
+    m.start()
+    matrixWatcher = m
+    DispatchQueue.main.asyncAfter(deadline: .now() + secs) { exit(km == nil ? 3 : 0) }
+    RunLoop.main.run()
+}
+
+/// How a board's layer reaches the app.
+enum Link {
+    case console(ConsoleWatcher)   // the firmware reports it (layer_report.c)
+    case matrix(MatrixWatcher)     // the app polls the keys over VIA and works it out
+    var connected: Bool {
+        switch self {
+        case .console(let w): return w.connected
+        case .matrix(let m): return m.state == .polling || m.state == .paused || m.state == .backingOff
+        }
+    }
+}
+
 final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let defaults = UserDefaults.standard
     let panel = OverlayPanel()
-    var boards: [(controller: OverlayController, watcher: ConsoleWatcher)] = []
+    var boards: [(controller: OverlayController, link: Link)] = []
+    var trackers: [String: MatrixLayerTracker] = [:]
     var statusItem: NSStatusItem!
     var timer: DispatchSourceTimer?
     var keymapNote: [String: String] = [:]
@@ -76,15 +112,40 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
             c.presenter = panel
             c.ghosts = ghosts
             c.quietLayers = quietLayers(p.id)
-            let w = ConsoleWatcher(profile: p)
-            w.onReport = { [weak self, weak c] bytes in
-                c?.consoleReport(bytes, at: ProcessInfo.processInfo.systemUptime)
-                self?.schedule()
+            switch p.source {
+            case .console:
+                let w = ConsoleWatcher(profile: p)
+                w.onReport = { [weak self, weak c] bytes in
+                    c?.consoleReport(bytes, at: ProcessInfo.processInfo.systemUptime)
+                    self?.schedule()
+                }
+                w.onConnect = { [weak self, weak c] in if let c { self?.loadKeymap(c) } }
+                w.onDisconnect = { [weak c] in c?.reset() }
+                w.start()
+                boards.append((c, .console(w)))
+            case .matrix:
+                let m = MatrixWatcher(profile: p)
+                m.paused = defaults.bool(forKey: "pausedForVIA.\(p.id)")
+                trackers[p.id] = MatrixLayerTracker(tappingTerm: p.tappingTerm)
+                keymapNote[p.id] = "reading keymap…"
+                m.onKeymap = { [weak self, weak c] km in
+                    c?.keymap = km
+                    self?.keymapNote[p.id] = "\(km.layers.count) layers"
+                }
+                m.onKeymapError = { [weak self] e in self?.keymapNote[p.id] = "keymap not read (\(e)); retrying" }
+                m.onDown = { [weak self, weak c] down in
+                    guard let self, let c, let km = c.keymap else { return }
+                    let now = ProcessInfo.processInfo.systemUptime
+                    let e = trackers[p.id]!.update(down: down, at: now, keymap: km)
+                    if e != c.last { c.handle(e, at: now); schedule() }
+                }
+                m.onState = { [weak self, weak c] s in
+                    if s != .polling { c?.reset(); self?.trackers[p.id]?.reset() }
+                    if s == .notConnected { self?.keymapNote[p.id] = "reading keymap…"; m.reloadKeymap() }
+                }
+                m.start()
+                boards.append((c, .matrix(m)))
             }
-            w.onConnect = { [weak self, weak c] in if let c { self?.loadKeymap(c) } }
-            w.onDisconnect = { [weak c] in c?.reset() }
-            w.start()
-            boards.append((c, w))
         }
     }
 
@@ -127,9 +188,24 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
-        for (c, w) in boards {
-            let note = w.connected ? (keymapNote[c.profile.id] ?? "connected") : "not connected"
+        for (c, link) in boards {
+            var note = link.connected ? (keymapNote[c.profile.id] ?? "connected") : "not connected"
+            if case .matrix(let m) = link {
+                switch m.state {
+                case .paused: note = "paused for VIA"
+                case .backingOff: note = "another app is using VIA; waiting 30 s"
+                case .polling: note += " · watching keys over VIA"
+                case .notConnected: break
+                }
+            }
             menu.addItem(NSMenuItem(title: "\(c.profile.name): \(note)", action: nil, keyEquivalent: ""))
+        }
+        for (bi, (c, link)) in boards.enumerated() {
+            guard case .matrix(let m) = link else { continue }
+            let i = NSMenuItem(title: "Pause for VIA (\(c.profile.name))", action: #selector(togglePauseForVIA(_:)), keyEquivalent: "")
+            i.target = self; i.tag = bi; i.state = m.paused ? .on : .off
+            i.toolTip = "Turn on before editing the \(c.profile.name) in VIA (usevia.app): the app and VIA share the same channel to the keyboard. Turn off afterwards; the keymap is read again."
+            menu.addItem(i)
         }
         menu.addItem(.separator())
 
@@ -172,6 +248,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         add(menu, "Reload keymap", #selector(reloadKeymaps))
         menu.addItem(.separator())
         add(menu, "Open at login", #selector(toggleLogin), on: SMAppService.mainApp.status == .enabled)
+        add(menu, "About Layer Overlay…", #selector(showAbout))
         menu.addItem(NSMenuItem(title: "Quit Layer Overlay", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
@@ -210,7 +287,43 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
         }
     }
-    @objc func reloadKeymaps() { boards.filter { $0.watcher.connected }.forEach { loadKeymap($0.controller) } }
+    @objc func reloadKeymaps() {
+        for (c, link) in boards where link.connected {
+            switch link {
+            case .console: loadKeymap(c)
+            case .matrix(let m): keymapNote[c.profile.id] = "reading keymap…"; m.reloadKeymap()
+            }
+        }
+    }
+    @objc func togglePauseForVIA(_ i: NSMenuItem) {
+        guard case .matrix(let m) = boards[i.tag].link else { return }
+        let c = boards[i.tag].controller
+        m.paused.toggle()
+        defaults.set(m.paused, forKey: "pausedForVIA.\(c.profile.id)")
+        if !m.paused { keymapNote[c.profile.id] = "reading keymap…"; m.reloadKeymap() }   // pick up edits made in VIA
+    }
+    @objc func showAbout() {
+        let a = NSAlert()
+        a.messageText = "Layer Overlay"
+        let v = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        a.informativeText = Self.aboutText(version: v, boards: boards.map { $0.controller.profile })
+        NSApp.activate(ignoringOtherApps: true)
+        a.runModal()
+    }
+    static func aboutText(version: String?, boards: [BoardProfile]) -> String {
+        var t = "Hold a layer for a few seconds and this shows that layer's keys. \(version.map { "Version \($0). " } ?? "")\n\n"
+        for p in boards {
+            switch p.source {
+            case .console:
+                t += "\(p.name): its firmware reports every layer change on a separate channel (the QMK console). Nothing else on the Mac is affected, and VIA or Vial work as normal.\n\n"
+            case .matrix:
+                t += "\(p.name): its firmware can't be changed, so the app asks the keyboard over VIA which keys are held, about 30 times a second, and works out the layer from the keymap.\n\n"
+                t += "VIA (usevia.app) uses the same channel, so while the app is polling, VIA can show wrong values. Before editing the \(p.name) in VIA, choose \"Pause for VIA (\(p.name))\" in this menu, and turn it off when you're done; the keymap is read again then. If the app notices another app talking to the keyboard, it also stops for 30 seconds by itself.\n\n"
+            }
+        }
+        t += "The app reads the keymap when a keyboard connects (and on Reload keymap). It never writes to a keyboard."
+        return t
+    }
     @objc func toggleLogin() {
         do {
             if SMAppService.mainApp.status == .enabled { try SMAppService.mainApp.unregister() }

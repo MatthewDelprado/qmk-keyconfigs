@@ -189,10 +189,10 @@ func consoleBytes(_ text: String) -> [[UInt8]] {
     }
 
     @Test(arguments: [
-        (UInt16(0x422a), "Bksp", "hold Fn"),       // LT(Fn, Bksp): the second Space
+        (UInt16(0x422a), "Bksp", "hold Symbols"),  // LT(Symbols, Bksp): the second Space
         (UInt16(0x412c), "Space", "hold Nav"),     // LT(Nav, Space)
         (UInt16(0x2f0a), "G", "hold Hyper"),       // MT(Hyper, G)
-        (UInt16(0x5222), "Fn", "hold"),            // MO(Fn)
+        (UInt16(0x5222), "Symbols", "hold"),       // MO(Symbols)
         (UInt16(0x021e), "!", ""),                 // S(1)
         (UInt16(0x7700), "⌘ ⌘", "taps twice"),     // macro 0
     ])
@@ -271,13 +271,13 @@ final class FakePresenter: OverlayPresenting {
         #expect(p.hides == 1)
     }
 
-    @Test func stackingFnOnNavSwapsTheOverlay() {
+    @Test func stackingSymbolsOnNavSwapsTheOverlay() {
         let (c, p) = make()
         send(c, "LAYER 1 00000002\n", at: 0)
         c.tick(at: 3)
         send(c, "LAYER 2 00000006\n", at: 4)
-        #expect(p.shown.map(\.layerName) == ["Nav", "Fn"])
-        // On Fn the keys that turned it on are the Bksp/hold-Fn thumbs on Nav and the Enter thumb on base.
+        #expect(p.shown.map(\.layerName) == ["Nav", "Symbols"])
+        // On Symbols the keys that turned it on are the Bksp/hold-Symbols thumbs on Nav and the Enter thumb on base.
         #expect(p.shown[1].caps.filter { $0.style == .held }.count >= 2)
     }
 
@@ -345,5 +345,106 @@ final class FakePresenter: OverlayPresenting {
         c.tick(at: 1)
         c.reset()
         #expect(p.hides == 1)
+    }
+}
+
+// MARK: - Matrix polling (boards with firmware we can't change, like the Neo Ergo)
+
+struct NeoFixture: Decodable {
+    var keymap: [[[UInt16]]]
+    static let shared: NeoFixture = {
+        let url = Bundle.module.url(forResource: "Fixtures/neo-ergo-keymap", withExtension: "json")!
+        return try! JSONDecoder().decode(NeoFixture.self, from: Data(contentsOf: url))
+    }()
+    var keymapValue: Keymap { Keymap(layers: keymap.map { $0.flatMap { $0 } }, rows: 5, cols: 15) }
+}
+
+func neo() -> BoardProfile { BoardProfile.bundled().first { $0.id == "neo-ergo" }! }
+
+@Suite struct MatrixTests {
+    // Neo Ergo matrix spots (from its VIA definition and the board's keymap).
+    let leftSpace = 4 * 15 + 6, rightSpace = 4 * 15 + 7, fnKey = 3 * 15 + 14, letterA = 2 * 15 + 2
+
+    @Test func neoProfileLoads() {
+        let p = neo()
+        #expect(p.source == .matrix)
+        #expect(abs(p.tappingTerm - 0.2) < 1e-9)
+        #expect(p.layout.rows == 5 && p.layout.cols == 15)
+        #expect(corne().source == .console)
+    }
+
+    /// Key positions, layout options included, agree with neo-ergo/tools/gen_print.py (the printed keymap).
+    @Test func neoLayoutMatchesPrintedKeymap() throws {
+        struct K: Decodable { var x, y, w, h, r, rx, ry: Double; var row, col: Int }
+        let url = Bundle.module.url(forResource: "Fixtures/neo-ergo-keys", withExtension: "json")!
+        let want = try JSONDecoder().decode([K].self, from: Data(contentsOf: url))
+        let got = neo().layout.keys
+        #expect(got.count == want.count)
+        for (g, w) in zip(got, want) {
+            #expect(g.row == w.row && g.col == w.col)
+            #expect(abs(g.x - w.x) < 1e-3 && abs(g.y - w.y) < 1e-3 && g.w == w.w && g.r == w.r)
+        }
+    }
+
+    @Test func parsesMatrixReply() {
+        var r = VIA.pad([0x02, 0x03, 0x00])   // protocol 12: the row offset comes back first
+        r[3 + 2 * 2 + 1] = 0b0000_0100        // row 2, col 2
+        r[3 + 4 * 2] = 0b0000_0001            // row 4, col 8 (high byte)
+        #expect(MatrixState.down(r, rows: 5, cols: 15) == [2 * 15 + 2, 4 * 15 + 8])
+        #expect(MatrixState.dataStart(protocolVersion: 12) == 3 && MatrixState.dataStart(protocolVersion: 9) == 2)
+        #expect(MatrixState.down(VIA.pad([0x12]), rows: 5, cols: 15) == nil)
+        #expect(VIA.isReply(r, to: VIA.matrixState()))
+        #expect(!VIA.isReply(VIA.pad([0x02, 0x01]), to: VIA.matrixState()))
+    }
+
+    @Test func spaceHeldPastTappingTermIsNav() {
+        var t = MatrixLayerTracker(tappingTerm: 0.2); let km = NeoFixture.shared.keymapValue
+        #expect(t.update(down: [leftSpace], at: 0, keymap: km).highest == 0)
+        #expect(t.update(down: [leftSpace], at: 0.19, keymap: km).highest == 0)
+        #expect(t.update(down: [leftSpace], at: 0.2, keymap: km) == LayerEvent(highest: 1, state: 0b10))
+        #expect(t.update(down: [], at: 0.5, keymap: km) == LayerEvent(highest: 0, state: 0))
+    }
+
+    @Test func tappedSpaceNeverShowsALayer() {
+        var t = MatrixLayerTracker(); let km = NeoFixture.shared.keymapValue
+        #expect(t.update(down: [leftSpace], at: 0, keymap: km).highest == 0)
+        #expect(t.update(down: [], at: 0.1, keymap: km).highest == 0)
+    }
+
+    /// The other half, pressed while Nav is on, is Bksp / hold Symbols on this board (the fixture is the pre-branch master).
+    @Test func bothSpaceHalvesAreSymbols() {
+        var t = MatrixLayerTracker(); let km = NeoFixture.shared.keymapValue
+        _ = t.update(down: [leftSpace], at: 0, keymap: km)
+        _ = t.update(down: [leftSpace, rightSpace], at: 0.1, keymap: km)   // pressed before Nav settled: waits
+        #expect(t.update(down: [leftSpace, rightSpace], at: 0.25, keymap: km).highest == 1)
+        #expect(t.update(down: [leftSpace, rightSpace], at: 0.6, keymap: km) == LayerEvent(highest: 2, state: 0b110))
+    }
+
+    @Test func fnKeyIsImmediateAndFnPlusSpaceIsSystem() {
+        var t = MatrixLayerTracker(); let km = NeoFixture.shared.keymapValue
+        #expect(t.update(down: [fnKey], at: 0, keymap: km).highest == 2)
+        _ = t.update(down: [fnKey, leftSpace], at: 0.1, keymap: km)
+        #expect(t.update(down: [fnKey, leftSpace], at: 0.4, keymap: km).highest == 3)
+    }
+
+    @Test func ordinaryKeysDoNothing() {
+        var t = MatrixLayerTracker(); let km = NeoFixture.shared.keymapValue
+        #expect(t.update(down: [letterA], at: 0, keymap: km).highest == 0)
+        #expect(t.update(down: [letterA], at: 5, keymap: km).highest == 0)
+    }
+
+    /// End to end: matrix in, overlay out, with the same hold delay as the Corne.
+    @Test func controllerShowsNeoOverlayAfterTheDelay() {
+        final class Spy: OverlayPresenting { var shown: [Int] = []; func show(_ c: OverlayContent) { shown.append(c.layer) }; func hide() { shown.append(-1) } }
+        let c = OverlayController(profile: neo(), delay: 3); let spy = Spy(); c.presenter = spy
+        c.keymap = NeoFixture.shared.keymapValue
+        var t = MatrixLayerTracker()
+        for ms in stride(from: 0, through: 3300, by: 30) {
+            let s = Double(ms) / 1000
+            let e = t.update(down: [leftSpace], at: s, keymap: c.keymap!)
+            if e != c.last { c.handle(e, at: s) }
+            c.tick(at: s)
+        }
+        #expect(spy.shown == [1])
     }
 }

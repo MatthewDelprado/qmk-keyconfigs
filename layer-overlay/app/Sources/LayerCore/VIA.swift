@@ -17,6 +17,7 @@ public enum VIA {
     public static func isReply(_ reply: [UInt8], to request: [UInt8]) -> Bool {
         guard reply.count >= 4, reply[0] == request[0] else { return false }
         if request[0] == 0x12 { return reply[1] == request[1] && reply[2] == request[2] && reply[3] == request[3] }
+        if request[0] == 0x02 || request[0] == 0x03 { return reply[1] == request[1] }
         return true
     }
 

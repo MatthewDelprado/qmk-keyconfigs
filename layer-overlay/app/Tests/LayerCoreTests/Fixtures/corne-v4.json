@@ -1242,7 +1242,7 @@
 ],
 [
 "Enter",
-"hold Fn",
+"hold Symbols",
 "key"
 ],
 [
@@ -1387,7 +1387,7 @@
 ],
 [
 "Bksp",
-"hold Fn",
+"hold Symbols",
 "key"
 ],
 [
@@ -1535,7 +1535,7 @@
 ],
 [
 "Bksp",
-"hold Fn",
+"hold Symbols",
 "key"
 ],
 [
@@ -1689,7 +1689,7 @@
 ""
 ],
 [
-"Lighting",
+"System",
 "hold",
 "mod"
 ],

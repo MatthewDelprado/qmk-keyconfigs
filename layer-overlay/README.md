@@ -23,6 +23,18 @@ or `VIAL_QMK`). To watch a real board: `cd ../qk-alice/tools && node ../../layer
 
 Boards using it: Corne v4 (`../corne-v4/firmware/build.sh`).
 
+### Boards whose firmware can't change (Neo Ergo)
+
+The Neo Ergo runs Neo Studio's closed VIA firmware, so it can't send layer reports. Instead the app asks it over VIA
+which switches are down (`id_switch_matrix_state`, what VIA's key tester uses), about 30 times a second, and works out
+the layer from the keymap: MO and LM at once, LT and TT after the tapping term (`MatrixLayerTracker`). Set
+`"source": "matrix"` and `"tappingTermMs"` in the board's profile. On VIA protocol 12 and later the reply carries the
+row offset before the data; the app reads the protocol version first.
+
+VIA (usevia.app) uses the same interface, so while the app polls, VIA can read the app's replies and show junk. Use the
+menu's **Pause for VIA** before editing the board in VIA; turning it off reads the keymap again. The app also stops for
+30 s by itself when it sees replies it didn't ask for. **About Layer Overlay…** in the menu explains this too.
+
 ## Mac app
 
 ```sh
@@ -36,12 +48,13 @@ outside the repo, because iCloud-synced folders get Finder attributes that code 
 in the repo can fail with "resource fork, Finder information, or similar detritus". Nothing in it is tied to one Mac, so it builds the same
 anywhere the repo is cloned. It's ad-hoc signed, which is fine for your own Macs.
 
-Menu: which boards are connected, which layers get the overlay, the hold delay (1–5 s), ghosts on/off, top or bottom of the screen, a preview of each
+Menu: which boards are connected, Pause for VIA (matrix boards), About, which layers get the overlay, the hold delay (1–5 s), ghosts on/off, top or bottom of the screen, a preview of each
 layer, reload keymap, open at login.
 
 Command line, for testing without the menu:
 
 - `LayerOverlay --listen corne-v4 [seconds]` connects to the board's console the same way the app does and prints what arrives.
+- `LayerOverlay --watch-matrix neo-ergo [seconds]` polls a matrix board and prints the keys down and the layer it works out.
 - `LayerOverlay --dump-keymap corne-v4` reads the keymap from the board (read-only) and prints JSON.
 - `LayerOverlay --render corne-v4 2 out.png keymap.json` draws the overlay for a layer to a PNG.
 - `SNAPSHOT_DIR=/some/dir ./test.sh` keeps the rendered overlays from the tests.

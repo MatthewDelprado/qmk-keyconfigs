@@ -37,9 +37,10 @@ public struct Layout: Equatable, Sendable {
 
     public init(keys: [KeyPlace], rows: Int, cols: Int) { self.keys = keys; self.rows = rows; self.cols = cols }
 
-    /// Port of the KLE walk in corne-v4/tools/gen_print.py.
+    /// Port of the KLE walk in corne-v4/tools/gen_print.py, with layout options as neo-ergo/tools/gen_print.py does them:
+    /// like VIA, the chosen option's keys move onto option 0's spot (the top-left corner of each option's keys).
     static func parse(_ kle: [[Any]], options: [Int: Int]) -> [KeyPlace] {
-        var out: [KeyPlace] = []
+        var raw: [(KeyPlace, (Int, Int)?)] = []
         var x = 0.0, y = 0.0, r = 0.0, rx = 0.0, ry = 0.0, w = 1.0, h = 1.0
         func num(_ v: Any?) -> Double? { (v as? NSNumber)?.doubleValue }
         for row in kle {
@@ -54,20 +55,31 @@ public struct Layout: Equatable, Sendable {
                 }
                 guard let s = item as? String else { continue }
                 let parts = s.components(separatedBy: "\n")
-                var include = true
+                var opt: (Int, Int)?
                 if parts.count > 3, !parts[3].isEmpty {
                     let o = parts[3].split(separator: ",").compactMap { Int($0) }
-                    if o.count == 2 { include = (options[o[0]] ?? 0) == o[1] }
+                    if o.count == 2 { opt = (o[0], o[1]) }
                 }
                 let rc = parts[0].split(separator: ",").compactMap { Int($0) }
-                if include, rc.count == 2 {
-                    out.append(KeyPlace(x: x, y: y, w: w, h: h, r: r, rx: rx, ry: ry, row: rc[0], col: rc[1]))
+                if rc.count == 2 {
+                    raw.append((KeyPlace(x: x, y: y, w: w, h: h, r: r, rx: rx, ry: ry, row: rc[0], col: rc[1]), opt))
                 }
                 x += w; w = 1; h = 1
             }
             y += 1; x = rx
         }
-        return out
+        func origin(_ g: Int, _ v: Int) -> (Double, Double)? {
+            let ks = raw.filter { $0.1?.0 == g && $0.1?.1 == v }.map(\.0)
+            guard let mx = ks.map(\.x).min(), let my = ks.map(\.y).min() else { return nil }
+            return (mx, my)
+        }
+        return raw.compactMap { k, opt in
+            guard let (g, v) = opt else { return k }
+            guard (options[g] ?? 0) == v else { return nil }
+            guard v != 0, let o0 = origin(g, 0), let o1 = origin(g, v) else { return k }
+            var m = k; m.x += o0.0 - o1.0; m.y += o0.1 - o1.1
+            return m
+        }
     }
 
     /// Bounding box of all keys, rotation included: (minX, minY, width, height).

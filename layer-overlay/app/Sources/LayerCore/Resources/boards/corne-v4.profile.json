@@ -3,6 +3,6 @@
   "vendorId": "0x4653",
   "productId": "0x0004",
   "layout": "corne-v4.layout.json",
-  "layerNames": { "0": "Base", "1": "Nav", "2": "Fn", "3": "Lighting" },
+  "layerNames": { "0": "Base", "1": "Nav", "2": "Symbols", "3": "System" },
   "macroNames": { "0": "⌘ ⌘", "1": "⇧ ⇧" }
 }
