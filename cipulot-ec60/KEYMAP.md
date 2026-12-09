@@ -26,7 +26,7 @@ Layers: 0 Base, 1 Nav, 2 Symbols, 3 System, the same as the Neo65, the Neo Ergo 
 - Symbols (hold Space, then roll the thumb onto the left ⌘, or hold Caps or Enter): on Nav Caps and Enter still tap Enter.
   Space must go down first: ⌘ first and then Space is still Nav with ⌘ held (for ⌘ + numbers and arrows).
   Hold Caps or Enter a moment before the symbol, because plain VIA can't set Hold On Other Key Press.
-- System (hold Fn): F-keys, media, Ins, Del, the HHKB arrows on [ ; ' /, Vol+ on Right Shift, Mute on the right ⌘.
+- System (hold Fn): F-keys, media, Ins, Del, the HHKB arrows on [ ; ' /, Vol+ on Right Shift, Mute and Vol− on the right ⌘ and ⌥.
   No lighting: the EC 60 has none.
 
 Rebuild: `python3 tools/build_symbols.py CURRENT.json cipulot-ec60-symbols-target.json` (CURRENT.json: a fresh dump;

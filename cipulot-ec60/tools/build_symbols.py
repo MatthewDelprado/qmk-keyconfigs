@@ -80,7 +80,7 @@ system = ec60([
     [T, T, T, T, T, T, T, T, T, T, T, '↑', T, '⏭'],
     [T, T, T, T, T, T, T, T, T, T, '←', '→', '⏯'],
     [T, T, T, T, T, T, T, T, T, T, '↓', 'Vol+']],
-    [T, T, T, T, 'Mute', T, T])
+    [T, T, T, T, 'Mute', 'Vol−', T])   # Mute and Vol− bottom right, as on the master
 
 # Matrix spots with no key in this layout keep whatever the board has now.
 layers = [base, nav, sym, system]

@@ -133,7 +133,7 @@ if MODE == 'symbols':
     notes = '''<b>Small text</b> is the hold action; the corner legend is what Shift + that key types. Dashed keys pass through to Base.
 <b>Orange outline</b> = changed from the board's old keymap. Same as the master and the Symbols branch on the Neo65: home row mods (A ⇧, S ⌃, D ⌥, F ⌘ / J ⌘, K ⌥, L ⌃, ; ⇧), Hyper on Caps, Enter, G and H,
 Nav on Space (arrows left, numpad right). <b>Symbols</b>: hold Space and roll the thumb onto the left ⌘ (⌘ first and then Space is still ⌘ + Nav), or hold Caps or Enter (tapped, they're still Enter); hold them a moment before the symbol, because plain VIA can't set Hold On Other Key Press.
-<b>System</b>: F-keys, media, Ins, Del, the HHKB arrows on [ ; ' /, Vol + on Right Shift, Mute on the right ⌘. The bottom row keeps ⌃ ⌥ ⌘ on both sides of the 7U Space.'''
+<b>System</b>: F-keys, media, Ins, Del, the HHKB arrows on [ ; ' /, Vol + on Right Shift, Mute and Vol − on the right ⌘ and ⌥. The bottom row keeps ⌃ ⌥ ⌘ on both sides of the 7U Space.'''
 else:
     head = 'Cipulot EC 60 · current keymap'
     body = ''.join(board(l, ['Base', 'Layer 1', 'Layer 2', 'Layer 3'][l], '', {}) for l in range(4))
