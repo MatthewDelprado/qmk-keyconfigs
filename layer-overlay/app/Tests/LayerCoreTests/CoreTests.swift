@@ -195,6 +195,10 @@ func consoleBytes(_ text: String) -> [[UInt8]] {
         (UInt16(0x5222), "Symbols", "hold"),       // MO(Symbols)
         (UInt16(0x021e), "!", ""),                 // S(1)
         (UInt16(0x7700), "⌘ ⌘", "taps twice"),     // macro 0
+        (UInt16(0x4428), "Enter", "hold Mouse"),   // LT(Mouse, Enter): the right outer thumb since 2026-12-11
+        (UInt16(0x00cd), "Ms ↑", ""),              // mouse up
+        (UInt16(0x00d1), "L click", ""),           // mouse button 1
+        (UInt16(0x00d9), "Wh ↑", ""),              // wheel up
     ])
     func labelsCommonKeycodes(code: UInt16, main: String, hold: String) {
         let l = corne().labeler.legend(code)

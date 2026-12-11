@@ -25,7 +25,10 @@ public struct KeyLabeler: Sendable {
             0x46: "PrtSc", 0x49: "Ins", 0x4a: "Home", 0x4b: "PgUp", 0x4c: "Del", 0x4d: "End", 0x4e: "PgDn",
             0x4f: "→", 0x50: "←", 0x51: "↓", 0x52: "↑",
             0xa8: "Mute", 0xa9: "Vol+", 0xaa: "Vol−", 0xab: "⏭", 0xac: "⏮", 0xae: "⏯",
-            0xe0: "⌃", 0xe1: "⇧", 0xe2: "⌥", 0xe3: "⌘", 0xe4: "⌃", 0xe5: "⇧", 0xe6: "⌥", 0xe7: "⌘"]
+            0xe0: "⌃", 0xe1: "⇧", 0xe2: "⌥", 0xe3: "⌘", 0xe4: "⌃", 0xe5: "⇧", 0xe6: "⌥", 0xe7: "⌘",
+            // mouse keys
+            0xcd: "Ms ↑", 0xce: "Ms ↓", 0xcf: "Ms ←", 0xd0: "Ms →", 0xd1: "L click", 0xd2: "R click", 0xd3: "M click",
+            0xd9: "Wh ↑", 0xda: "Wh ↓", 0xdb: "Wh ←", 0xdc: "Wh →", 0xdd: "Accel 0", 0xde: "Accel 1", 0xdf: "Accel 2"]
         for i in 0..<26 { m[UInt16(0x04 + i)] = String(UnicodeScalar(UInt8(65 + i))) }
         for (i, c) in "1234567890".enumerated() { m[UInt16(0x1e + i)] = String(c) }
         for i in 0..<12 { m[UInt16(0x3a + i)] = "F\(i + 1)" }

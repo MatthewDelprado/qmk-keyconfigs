@@ -24,10 +24,10 @@ With one Space thumb held for Nav, the other Space thumb is Backspace on a tap a
 the higher layer wins, so holding both Space thumbs gives the whole Fn layer. (Fn and Nav swapped numbers on 2026-11-27; the
 2026-11-25 readbacks in `backup/` are from before the swap.)
 Split thumbs: Fn is held on the Enter thumb, Nav on either middle thumb, Lighting is Fn + the Backspace thumb. (The left inner thumb was Delete until 2026-11-27, when it was changed to Backspace in Vial.)
-Layers 4 and 5 are the factory ones and nothing reaches them.
+Layers 4 and 5 were the factory ones and nothing reached them; since 2026-12-11 layer 4 is Mouse (see below).
 Home row mods run on Vial's tapping term (200 ms); this firmware has no Flow Tap.
 
-## Symbols branch (on the board since 2026-11-29)
+## Symbols branch (on the board since 2026-11-29; thumbs changed 2026-12-11, see the next section)
 
 The old Fn layer is split in two. Layers: 0 Base, 1 Nav, 2 Symbols, 3 System.
 - **Symbols:** every old Fn symbol in the same spot; ~ moves from the left outer key to ;. Hold the Enter thumb, or both
@@ -39,4 +39,22 @@ The old Fn layer is split in two. Layers: 0 Base, 1 Nav, 2 Symbols, 3 System.
   readback `backup/corne-v4-vial-symbols-2026-11-29.json`, picture `KEYMAP-symbols.pdf`.
 - The master as it was just before: `backup/corne-v4-vial-before-symbols-2026-11-29.json`. Put it back from
   `qk-alice/tools` with `VID=0x4653 PID=0x0004 ROWS=8 COLS=7 node apply.cjs ../../corne-v4/backup/corne-v4-vial-before-symbols-2026-11-29.json`.
-- The Layer Overlay app still calls layers 2 and 3 "Fn" and "Lighting" (`corne-v4.profile.json`) until its profile is updated.
+- The Layer Overlay app names the layers Base, Nav, Symbols, System and Mouse (`corne-v4.profile.json`).
+
+## Mouse layer and new thumbs (edited by hand in Vial, read off the board 2026-12-11)
+
+This is the current keymap. The board was changed by hand, so `tools/build_symbols.py` and
+`corne-v4-symbols-target-split-thumbs.json` no longer match it; the dump below is the record.
+- **Thumbs,** left to right: Esc, ⌘, Space/Nav | Space/Nav, ⌘, Enter/Mouse. The ⌘⌘ and ⇧⇧ macro thumbs and the
+  Enter-holds-Symbols thumb are gone (the macros are still in the buffer, unused), and Space moved to the inner thumbs.
+- **Symbols:** hold both Space thumbs (one holds Nav, the other taps Backspace and holds Symbols). On Nav, the left
+  outer home key and the right outer home key still tap Enter and hold Symbols.
+- **System:** the left Space thumb pressed on Symbols, so right Space thumb, then the left outer home key, then the
+  left Space thumb. The old Enter thumb + Backspace thumb route went with the old thumbs.
+- **Mouse (layer 4):** hold the right outer thumb (tap: Enter). The pointer sits in the Nav cluster's shape on E S D F,
+  the wheel on W R (up, down) and X V (left, right), left click on G and J, right click on K, middle click on L, and the
+  speed steps Accel 0, 1, 2 on U I O. Every other key passes through.
+- On Nav, the right outer thumb now passes through (it was ".").
+- Readback: `backup/corne-v4-vial-mouse-2026-12-11.json`; picture `KEYMAP-mouse.pdf`
+  (`python3 tools/gen_print.py backup/corne-v4-vial-mouse-2026-12-11.json KEYMAP-mouse.html mouse`).
+  Put it back from `qk-alice/tools` with `VID=0x4653 PID=0x0004 ROWS=8 COLS=7 node apply.cjs ../../corne-v4/backup/corne-v4-vial-mouse-2026-12-11.json`.
