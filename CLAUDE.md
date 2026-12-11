@@ -9,6 +9,13 @@ Custom QMK keymaps for Matt's keyboards. Source files live here; the QMK firmwar
 | Nickname(s) | Folder | QMK path | MCU | Layout | Notes |
 |---|---|---|---|---|---|
 | pretty paddy, pretty pad, paddy pad, pizza pad | `pretty-paddy/` | `keyboards/idyllic/pizzapad` | RP2040 (Seeed XIAO) | 3×3 ortho (9 keys) | Sold by MechStock AU. VIA name: "Pizza Pad". |
+| dropbear, dropbear 60, db60 solder, hot rod, pink slip (its HHKB case) | `dropbear60/` | `keyboards/kkatano/bakeneko60` | atmega32u4 (atmel-dfu) | 60% tsangan, split BS + RShift | Shows up as "Bakeneko 60" (USB `0x6A6A:0xCBDC`). Home row mods. Builds a `.hex`, not `.uf2`. |
+| agar, agar mini | `agar-mini/` | none (ZMK, not QMK) | wireless (BLE), MCU not checked | 40% with arrows, split 3u+3u space | KBDfans "Agar Mini BLE (USB)", USB `0x9D5B:0x2561`. Edited live via ZMK Studio; `agar-mini/tools/` scripts read and write it over serial. See `agar-mini/KEYMAP.md`. |
+| corne, corne v4 | `corne-v4/` | foostan's `crkbd` rev4.1 tree, built in `~/Documents/git/vial-qmk` (`corne-v4/firmware/build.sh`) | RP2040 | split 3×6 + 3 thumbs a side | foostan Corne v4.1, Vial, USB `0x4653:0x0004`, 8×7 matrix, 6 layers. Our own build of the factory Vial firmware adds a layer report for the Layer Overlay app. Keymap edited live with `qk-alice/tools` (macro writes need Vial unlocked: hold Tab + Q). See `corne-v4/KEYMAP.md`. |
+| neo ergo | `neo-ergo/` | none (Neo Studio firmware, plain VIA) | MCU not checked | Alice, split 2.25u spaces, left column | Neo Studio "NEO ERGO WIRED", USB `0x4E45:0x4552`, 5×15 matrix, 4 layers, layout options 41. VIA definition (not published by Neo) in `neo-ergo/backup/`. Edited live with `qk-alice/tools`. See `neo-ergo/KEYMAP.md`. |
+| neo65, neo65 core plus | `neo65/` | none (Neo Studio firmware, plain VIA) | tri-mode (USB, BT, 2.4G), MCU not checked | 65%, one Space, split Backspace | Neo Studio "Neo65 Core Plus", USB `0x36B0:0x30BB`, 6×16 matrix, 4 layers, layout options 9. Only answers VIA over the cable in USB mode (toggle under Caps). PCB sits on pogo pins: reseat it if keys drop out. Edited live with `qk-alice/tools`. See `neo65/KEYMAP.md`. |
+| alice, alice duo, qk alice | `qk-alice/` | none (Qwertykeys firmware, plain VIA) | wireless split (two halves + pod), MCU not checked | Alice, split 2.25u spaces, split Backspace, Right Shift + Fn | Qwertykeys "QK ALICE", USB `0x4F57:0x4110`, 5×16 matrix, 4 layers, layout options 11. Not in VIA's list: definition in `qk-alice/backup/`. Edited live over VIA with `qk-alice/tools/` (dump.cjs / apply.cjs, also used for the other VIA boards). Firmware 1.0.6, flashing in `qk-alice/FIRMWARE.md`. See `qk-alice/KEYMAP.md`. |
+| ec 60, ec60, cipulot, ec build | `cipulot-ec60/` | `keyboards/cipulot/ec_60` (the board's own firmware wasn't checked) | STM32F401 | 60% tsangan, 7U Space, split Backspace, Right Shift + Fn | Cipulot "EC 60" (electro-capacitive), USB `0x6369:0x6B84`, 5×15 matrix, 4 layers, layout options 172. VIA definition from the-via/keyboards, copy in `cipulot-ec60/backup/`. Edited live with `qk-alice/tools`. See `cipulot-ec60/KEYMAP.md`. |
 
 ---
 
@@ -104,7 +111,7 @@ LT(_TOP_RIGHT_HOLD, KC_F23)   // K2 → activates layer 4 simultaneously → bro
 
 ### 3. Hold detection settings (config.h)
 
-Always include both in `config.h` for reliable chord detection:
+For macropad chord layouts (like Pretty Paddy), include both in `config.h` for reliable chord detection. **Do not use these on boards with home row mods** — they turn fast typing rolls into accidental modifiers. For home row mods use `FLOW_TAP_TERM` instead (see `dropbear60/`).
 
 ```c
 #define HOLD_ON_OTHER_KEY_PRESS   // register hold the instant another key is pressed

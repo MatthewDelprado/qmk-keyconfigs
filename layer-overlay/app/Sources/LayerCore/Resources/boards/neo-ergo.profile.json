@@ -1,0 +1,10 @@
+{
+  "name": "Neo Ergo",
+  "vendorId": "0x4E45",
+  "productId": "0x4552",
+  "layout": "neo-ergo.layout.json",
+  "layoutOptions": { "0": 1, "1": 0, "2": 1, "3": 0, "4": 0, "5": 1 },
+  "source": "matrix",
+  "tappingTermMs": 200,
+  "layerNames": { "0": "Base", "1": "Nav", "2": "Symbols", "3": "System" }
+}
