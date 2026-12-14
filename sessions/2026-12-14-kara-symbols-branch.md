@@ -1,0 +1,49 @@
+# Kara on the Symbols branch; Corne and EC 60 checks — 2026-12-14
+
+Tail end of the long "master keymap boards" session (branch `master-keymap-boards`, PR #1). Earlier parts of that
+session (the Symbols branch on the Neo Ergo, Corne, Neo65, QK Alice Duo and EC 60) are in the branch's commits.
+
+## What was built
+- **Rama Works Kara** moved to the Symbols branch of the master keymap, written live over VIA:
+  - `rama-kara/backup/rama-kara-via-backup-2026-12-14.json`: the board before the change.
+  - `rama-kara/tools/build_symbols.py`: builds the target from a dump (adapted from the EC 60's script to the Kara's
+    5×14 HHKB matrix). Reads the wilba lighting keycodes (0x7E00–0x7E0F) from the dump's old RGB layer.
+  - `rama-kara/rama-kara-symbols-target.json` and the readback `backup/rama-kara-via-symbols-2026-12-14.json`
+    (0 diffs against the target, macros and layout option unchanged).
+  - `rama-kara/KEYMAP.md`, and a Kara row in the `CLAUDE.md` keyboard table.
+  - GMK `keyboards/wilba_tech/rama_works_kara/keymaps/matt/keymap.c` updated to the same four layers (Base, Nav,
+    Symbols, System) so a future flash matches the board. Compiles: 23,550 / 28,672 bytes, no warnings. Not flashed.
+- `.claude/close-out.md`: this repo's close-out config (push policy, docs, overlay-test gate, issues).
+
+## Why
+- The user wanted the Kara on the master plan **but keeping its lighting**. Writing over VIA changes only the keymap
+  EEPROM block; the Kara keeps lighting settings in a separate block that only a reflash resets. So: VIA write, no flash.
+- The old Fn + Space RGB layer had no place in the four-layer master (Base, Nav, Symbols, System), so its lighting keys
+  moved onto System, one row down, as on the Neo Ergo. Previewed as a render and approved before writing.
+- keymap.c was updated anyway so the source in GMK is not a stale fallback.
+
+## What was retired
+- On the Kara: the stock HHKB Fn layer (F-keys, PrtSc/ScrLk/Pause, NKRO toggle on Q), the partial Nav layer, the
+  Fn + Space RGB layer, and right ⌥ at bottom right (now ⌃, matching the master). Recoverable from the backup JSON.
+
+## Key decisions
+- Fn holds System (MO 3) instead of the old Tri-layer Lower.
+- Hyper on G and H, as on every other master board.
+- GMK is iCloud-offloaded. Only the folders the Kara build reads were downloaded (parallel `cat` of `dataless` files
+  is far faster than `brctl download`). QMK's build runs `git status` for the version string and hangs on the
+  offloaded repo, so build with `-e SKIP_GIT=yes`. Recorded in `rama-kara/KEYMAP.md`.
+
+## Other checks this session
+- **EC 60:** dumped after it was plugged in; matches `cipulot-ec60/backup/cipulot-ec60-via-symbols-2026-12-09.json`
+  with 0 diffs. The master hasn't changed since; the Corne's new Mouse layer can't fit (the EC 60 has 4 layers).
+- **Corne flakiness** (halves dropping their link): one bad spell in the morning of 2026-12-12, fixed by a replug.
+  30 minutes clean on a new cable, then 30 minutes and 8+ hours clean back on the old cable. Treated as a one-off; no
+  reflash. If it recurs: `/usr/bin/log show --last 1h --predicate 'process == "kernel"' --style compact` and look for
+  USB errors around the Corne's enumerations (zsh's own `log`
+  builtin shadows the system one), and reflash both halves next. The morning's errors had rolled out of the kernel log,
+  so the cables couldn't be compared directly.
+- **Corne record** updated to the user's hand edits (new Mouse layer), commit 8c82dd1.
+
+## Follow-up
+- PR #1 (`master-keymap-boards` → `main`) waits on the user's merge.
+- GMK's Kara keymap.c change is on GMK branch `feat/kara-matt-keymap`.
