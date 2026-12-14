@@ -8,7 +8,9 @@ Layout: tsangan bottom row, split backspace, split right shift.
 
 ## Layers
 
-The master keymap (same as the Rama Works Kara), flashed 2026-11-25. Printout: `KEYMAP.pdf`
+The master keymap (same as the Rama Works Kara's keymap.c at the time), flashed 2026-11-25. Since 2026-12-14 the Kara
+runs the Symbols branch (Fn split into Symbols and System; see `../rama-kara/KEYMAP.md`); this board still has the
+single Fn layer below. Printout: `KEYMAP.pdf`
 (regenerate with `python3 tools/gen_print.py backup/<dump>.json KEYMAP.html`).
 
 - **0 Base**: home row mods (A ⇧, S ⌃, D ⌥, F ⌘ / J ⌘, K ⌥, L ⌃, ; ⇧), Hyper on Caps-position Esc, Enter, G and H,
