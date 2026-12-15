@@ -34,3 +34,7 @@ Firmware: `qmk compile -e SKIP_GIT=yes -kb wilba_tech/rama_works_kara -km matt` 
 offloaded files; a first build may also wait while iCloud downloads the sources. Flash: hold Esc while plugging in,
 then `dfu-programmer atmega32u4 erase && dfu-programmer atmega32u4 flash wilba_tech_rama_works_kara_matt.hex &&
 dfu-programmer atmega32u4 reset`. A flash resets the lighting settings to config.h's defaults.
+
+**2026-12-16:** the `matt` build now includes Layer Overlay's layer reporter alongside the ripple, and is what is flashed.
+A reporter-only build from upstream QMK had replaced it and lost the ripple, so always build from `matt`. Purpose,
+build and flash steps: the keymap's `README.md` in GMK.
