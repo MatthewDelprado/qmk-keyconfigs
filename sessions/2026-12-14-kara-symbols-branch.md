@@ -44,6 +44,19 @@ session (the Symbols branch on the Neo Ergo, Corne, Neo65, QK Alice Duo and EC 6
   so the cables couldn't be compared directly.
 - **Corne record** updated to the user's hand edits (new Mouse layer), commit 8c82dd1.
 
+## Agar Mini on the Symbols branch (2026-12-15)
+- The user asked whether the plugged-in Agar Mini was up to date. A dump showed it still had the 2026-11-23 layout: the
+  2026-11-27 target (Hyper G/H, Nav and Fn swapped to ZMK layers 2 and 3, second Space taps Bksp / holds Fn) had never
+  been written, and it wasn't on the Symbols branch.
+- Built `agar-mini/agar-mini-symbols-target.json` on top of the 11-27 target, rendered it, and wrote it after the user's
+  yes (80 keys, saved; readback `backup/agar-mini-zmk-symbols-2026-12-15.json` matches; the board before is
+  `backup/agar-mini-zmk-before-symbols-2026-12-15.json`).
+- Choices: Fn key holds System (layer 4, left as it was: it is mostly stock firmware keys Studio can't write, and already
+  had USB/BT and the media keys). Symbols (layer 3) is the old Fn layer with its symbols and arrows in place; its media
+  keys became plain Bksp, Enter, ⇧, ⌘, ⌃. On Nav, the other Space (taps Bksp), the left ⌘, Esc and Enter (tap Enter) hold
+  Symbols. Layer 1 is a spare left untouched. Arrows stay on Symbols because the Agar's [ ] placement on R U depends on them.
+- `tools/gen_print.py` updated for the new layer names; `KEYMAP.html`/`KEYMAP.pdf` regenerated; `KEYMAP.md` rewritten.
+
 ## Follow-up
 - PR #1 (`master-keymap-boards` → `main`) waits on the user's merge.
 - GMK's Kara keymap.c change is on GMK branch `feat/kara-matt-keymap`.
