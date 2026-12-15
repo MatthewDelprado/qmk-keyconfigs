@@ -55,6 +55,9 @@ session (the Symbols branch on the Neo Ergo, Corne, Neo65, QK Alice Duo and EC 6
   had USB/BT and the media keys). Symbols (layer 3) is the old Fn layer with its symbols and arrows in place; its media
   keys became plain Bksp, Enter, ⇧, ⌘, ⌃. On Nav, the other Space (taps Bksp), the left ⌘, Esc and Enter (tap Enter) hold
   Symbols. Layer 1 is a spare left untouched. Arrows stay on Symbols because the Agar's [ ] placement on R U depends on them.
+- Follow-up the same day: the user found Fn "not working" (it held System, which then had only media and USB/BT). The
+  master puts the arrows on System, so System got arrows on P L ; . back (the factory layer had them there) and Bluetooth 3
+  moved from L to M, over a factory key Studio can't show. Fn stays on System, as on the other boards.
 - `tools/gen_print.py` updated for the new layer names; `KEYMAP.html`/`KEYMAP.pdf` regenerated; `KEYMAP.md` rewritten.
 
 ## Follow-up

@@ -19,7 +19,7 @@ The Agar Mini runs ZMK, not QMK. The keymap lives on the board and is edited liv
 | 1 | spare | nothing reaches it (a leftover copy of the old Fn layer) |
 | 2 | Nav | hold either Space. Numpad on the right, arrows and Home/End/PgUp/PgDn on the left, ⌘H on Tab, Del on the Bksp key, = beside it, . on the right ⌘; both Shifts stay Shift |
 | 3 | Symbols | on Nav, hold the other Space (taps Bksp), the left ⌘, or Esc or Enter (both tap Enter). Space must go down first |
-| 4 | System | hold the 1u Fn key right of Right Shift. USB, Bluetooth 1–3 on H J K L, media; stock otherwise (firmware keys Studio can't show) |
+| 4 | System | hold the 1u Fn key right of Right Shift. Arrows on P L ; . (the master's System arrows, one column left because the Agar has no ' or /), USB on H, Bluetooth 1–2 on J K, Bluetooth 3 on M, media; stock otherwise (firmware keys Studio can't show) |
 
 Higher layers win, so Symbols (3) sits above Nav (2) and System (4) above both.
 
@@ -28,7 +28,8 @@ Symbols keeps every symbol of the old Fn layer in its place, plus the arrows on 
 puts [ ] on S L; the Agar differs because its arrows take L.) The keys that were media on the old Fn are plain Bksp, Enter,
 ⇧, ⌘ and ⌃ on Symbols.
 
-Media is on System, in the same spots as on the old Fn: Enter ⏯, Bksp ⏭, Right Shift Vol+, right ⌘ Mute, right ⌃ Vol−.
+System got its arrows back on 2026-12-15 (the factory layer had them there; they were cleared in November for Bluetooth 3,
+which moved to M, over a factory key Studio can't show: Restore Stock Settings brings that one back). Media is on System, in the same spots as on the old Fn: Enter ⏯, Bksp ⏭, Right Shift Vol+, right ⌘ Mute, right ⌃ Vol−.
 
 ## Tools (`tools/`)
 
