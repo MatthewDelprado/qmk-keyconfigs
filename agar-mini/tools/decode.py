@@ -7,6 +7,12 @@ K.update({0x28:'Enter',0x29:'Esc',0x2a:'Bksp',0x2b:'Tab',0x2c:'Space',0x2d:'-',0
 K.update({0x3a+i:f'F{i+1}' for i in range(12)}); K.update({0x68+i:f'F{i+13}' for i in range(12)})
 C={0xcd:'Play/Pause',0xb5:'Next',0xb6:'Prev',0xe9:'Vol+',0xea:'Vol−',0xe2:'Mute',0x6f:'Bright+',0x70:'Bright−',0xb7:'Stop'}
 MODS=['Ctrl','Shift','Alt','Gui']
+# Firmware 261007 (2026-12) renamed some behaviours; map the new names onto the old ones the tools expect.
+ALIAS={'Transparent':'_Trans','None':'Key(None)','Momentary Layer':'Layer Momentary','To Layer':'Layer To','Toggle Layer':'Layer Toggle'}
+def normalize(beh):
+    for v in beh.values():
+        if v.get('displayName') in ALIAS: v['displayName']=ALIAS[v['displayName']]
+    return beh
 def usage(v):
     mods=(v>>24)&0xff; page=(v>>16)&0xff; uid=v&0xffff
     name=(K if page==7 else C if page==0x0c else {}).get(uid,f'p{page:x}:{uid:#x}')
@@ -24,7 +30,7 @@ def binding(b,beh):
     if n in('Layer Momentary','Layer Toggle','Layer To'): return f'{n}(L{p1})'
     return f'{n}({p1},{p2})' if (p1 or p2) else n
 if __name__=='__main__':
-    d=json.load(open(sys.argv[1])); beh=d['behaviors']
+    d=json.load(open(sys.argv[1])); beh=normalize(d['behaviors'])
     for l in d['keymap']['layers']:
         print(f"== layer index/id {l['id']} name={l['name']!r}")
         for i,b in enumerate(l['bindings']): print(f'  {i:2} {binding(b,beh)}')

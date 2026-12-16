@@ -63,3 +63,13 @@ session (the Symbols branch on the Neo Ergo, Corne, Neo65, QK Alice Duo and EC 6
 ## Follow-up
 - PR #1 (`master-keymap-boards` → `main`) waits on the user's merge.
 - GMK's Kara keymap.c change is on GMK branch `feat/kara-matt-keymap`.
+
+## Agar Mini: Symbols matches the master (2026-12-16)
+
+- The user asked whether the arrows on Symbols were part of the master. They weren't: only the Agar had them, carried over from its old Fn layer, and they had pushed its brackets off S L.
+- Rendered and approved, then written with `apply.mjs` (9 keys set, save ok). Readback `agar-mini/backup/agar-mini-zmk-symbols-2026-12-16.json`: 0 mismatches with the target.
+  - Symbols: arrows off; [ ] back on S L, $ on R, / on U, - on P, ~ on ; (still on Esc too).
+  - Agar extras: ^ on the key after P; / on the full stop, so Shift + Symbols + . types ? (the user asked for the ".?" key back).
+- The board's firmware had changed since 2026-12-15: ZMK build 251002 → 261007, which the user said they flashed so it reports layers. The keymap came through; System's hidden factory keys now read as Transparent, and some behaviour names changed. `tools/decode.py` gained `normalize()` mapping the new names to the old, and `gen_print.py` uses it.
+- I didn't dump the board before this write, so I can't say which key accounts for the ninth write (8 were planned). The board now matches the target either way.
+- The first apply hung: 511 files in `agar-mini/tools/node_modules` were iCloud-offloaded. Fetching them fixed it.
