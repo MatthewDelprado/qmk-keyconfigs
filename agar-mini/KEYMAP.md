@@ -23,13 +23,13 @@ The Agar Mini runs ZMK, not QMK. The keymap lives on the board and is edited liv
 | 2 | Nav | hold either Space. Numpad on the right, arrows and Home/End/PgUp/PgDn on the left, ⌘H on Tab, Del on the Bksp key, = beside it, . on the right ⌘; both Shifts stay Shift |
 | 3 | Symbols | on Nav, hold the other Space (taps Bksp), the left ⌘, or Esc or Enter (both tap Enter). Space must go down first |
 | 4 | System + mouse | hold the 1u Fn key right of Right Shift. Arrows on P L ; ., media, mouse (below), USB on V, Bluetooth 1-3 on B N M; the rest pass through |
-| 5, 6, 7 | Mouse 1000 / 2000 / 4000 | hold U, I or O while holding Fn: W A S D move at that steady speed |
+| 5-9 | speed selectors | empty layers: 5, 6 = tapped 1000, 2000; 7, 8, 9 = held 1000, 2000, 4000 |
 
 ## Mouse (since 2026-12-17)
 
 Matches the Corne's Mouse layer, on the Agar's arrow keys. While holding Fn:
 
-- Move: W A S D. Unheld it ramps to 4000 in 0.6 s; with U, I or O it is a steady 1000, 2000 or 4000. Scroll speed does not change.
+- Move: W A S D. Speed on U I O: 1000, 2000, 4000 (default, ramps in 0.6 s). Tap sets it and it stays; hold applies it only while held. Scroll speed does not change. Rules for all boards: `../MOUSE.md`.
 - Wheel: Q up, E down, Z left, C right.
 - Click: left Space, F or J left; right Space or K right; G middle.
 
