@@ -22,7 +22,18 @@ The Agar Mini runs ZMK, not QMK. The keymap lives on the board and is edited liv
 | 1 | spare | nothing reaches it (a leftover copy of the old Fn layer) |
 | 2 | Nav | hold either Space. Numpad on the right, arrows and Home/End/PgUp/PgDn on the left, ⌘H on Tab, Del on the Bksp key, = beside it, . on the right ⌘; both Shifts stay Shift |
 | 3 | Symbols | on Nav, hold the other Space (taps Bksp), the left ⌘, or Esc or Enter (both tap Enter). Space must go down first |
-| 4 | System | hold the 1u Fn key right of Right Shift. Arrows on P L ; . (the master's System arrows, one column left because the Agar has no ' or /), USB on H, Bluetooth 1–2 on J K, Bluetooth 3 on M, media; the rest pass through |
+| 4 | System + mouse | hold the 1u Fn key right of Right Shift. Arrows on P L ; ., media, mouse (below), USB on V, Bluetooth 1-3 on B N M; the rest pass through |
+| 5, 6, 7 | Mouse 1000 / 2000 / 4000 | hold U, I or O while holding Fn: W A S D move at that steady speed |
+
+## Mouse (since 2026-12-17)
+
+Matches the Corne's Mouse layer, on the Agar's arrow keys. While holding Fn:
+
+- Move: W A S D. Unheld it ramps to 4000 in 0.6 s; with U, I or O it is a steady 1000, 2000 or 4000. Scroll speed does not change.
+- Wheel: Q up, E down, Z left, C right.
+- Click: left Space, F or J left; right Space or K right; G middle.
+
+Speeds are in the firmware (layer-overlay, `firmware/agar-mini/mouse.dtsi`, branch `claude/agar-mouse-modes`; flashed 2026-12-17). Keys are in ZMK Studio. Readback: `backup/agar-mini-zmk-mouse-2026-12-17.json`; before: `backup/agar-mini-zmk-before-mouse-2026-12-17.json`.
 
 Higher layers win, so Symbols (3) sits above Nav (2) and System (4) above both.
 
