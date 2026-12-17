@@ -9,11 +9,13 @@ The rules every board's mouse layer follows (set 2026-12-17). A board's own KEYM
 - **Speed, U I O:** 1000, 2000, 4000. Tap sets the speed and it stays; hold uses it only while held, then goes back to
   the tapped one. 4000 is the default, ramping up over about 0.6 s.
 - **Hold key:** one that leaves both thumbs free for the Space clicks.
+- **Implementing it:** on ZMK see the Agar's firmware (layer-overlay `firmware/agar-mini/mouse.dtsi`). On QMK, custom
+  keycodes that latch the `KC_ACL` keys do tap/hold: commit 39c66cc has a built, unflashed Corne version.
 
 ## Where each board is
 
 | Board | State |
 |---|---|
-| Agar Mini | Built and flashed 2026-12-17 (`agar-mini/KEYMAP.md`); speeds being tested. |
-| Corne v4 | The older layer (`corne-v4/KEYMAP.md`): hold-only Accel keys, no Space clicks, and its hold key is a right thumb, which gets in the way of right click. Needs a new hold key and our firmware for tap/hold speeds. |
+| Agar Mini | Built, flashed and confirmed working 2026-12-17 (`agar-mini/KEYMAP.md`). The reference board. |
+| Corne v4 | Not updated (by choice). Still the older layer (`corne-v4/KEYMAP.md`): hold-only Accel keys, no Space clicks, right-thumb hold key. |
 | Others | No mouse layer yet. Neo Ergo, Neo65 and QK Alice run vendor firmware, so tap/hold speeds may not be possible. |
