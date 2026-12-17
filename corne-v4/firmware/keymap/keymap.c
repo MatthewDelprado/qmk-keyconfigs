@@ -120,3 +120,38 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 void housekeeping_task_user(void) {
     layer_report_task();
 }
+
+// matt: mouse speed keys (see ../../../MOUSE.md). QK_KB_0/1/2 = 1000 / 2000 / 4000.
+// Tap: set the speed and keep it (4000 clears it, so the pointer ramps again). Hold: that speed only while held.
+#define SPEED_NONE 2
+static uint8_t  speed_set = SPEED_NONE; // the tapped speed: 0, 1, or none
+static uint8_t  speed_held;             // bit per speed key that is down
+static uint8_t  speed_used;             // bit per speed key another key was pressed under (so it was a hold)
+static uint16_t speed_time[3];
+
+static void speed_apply(void) {
+    for (uint8_t i = 0; i < 3; i++) unregister_code(KC_ACL0 + i);
+    uint8_t now = speed_set;
+    for (uint8_t i = 0; i < 3; i++) {
+        if (speed_held & (1 << i)) now = i;
+    }
+    if (speed_held || now != SPEED_NONE) register_code(KC_ACL0 + now);
+}
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (keycode < QK_KB_0 || keycode > QK_KB_2) {
+        if (record->event.pressed) speed_used |= speed_held;
+        return true;
+    }
+    uint8_t n = keycode - QK_KB_0;
+    if (record->event.pressed) {
+        speed_held |= 1 << n;
+        speed_used &= ~(1 << n);
+        speed_time[n] = record->event.time;
+    } else {
+        speed_held &= ~(1 << n);
+        if (!(speed_used & (1 << n)) && TIMER_DIFF_16(record->event.time, speed_time[n]) < 200) speed_set = n;
+    }
+    speed_apply();
+    return false;
+}
