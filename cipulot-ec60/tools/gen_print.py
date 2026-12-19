@@ -66,8 +66,9 @@ for i in range(10): BASIC[0x1e + i] = '1234567890'[i]
 for i in range(12): BASIC[0x3a + i] = f'F{i+1}'
 SPECIAL = {0x7c00:'Boot', 0x7013:'NKRO', 0x7820:'RGB', 0x7821:'Effect +', 0x7822:'Effect −', 0x7823:'Hue +', 0x7824:'Hue −',
  0x7825:'Sat +', 0x7826:'Sat −', 0x7827:'Bri +', 0x7828:'Bri −', 0x7829:'Speed +', 0x782a:'Speed −', 0x7e00:'2.4G', 0x7e01:'BT 1', 0x7e02:'BT 2', 0x7e03:'BT 3', 0x7e04:'USB', 0x7e05:'Battery', 0x7e06:'Win lock', 0x7e08:'Siri', 0x7e0a:'Sleep', 0x7e0c:'Debounce'}
+MOUSE = {0xcd:'Ms↑',0xce:'Ms↓',0xcf:'Ms←',0xd0:'Ms→',0xd1:'L click',0xd2:'R click',0xd3:'Middle',0xd9:'Wh↑',0xda:'Wh↓',0xdb:'Wh←',0xdc:'Wh→',0xdd:'Spd 1k',0xde:'Spd 2k',0xdf:'Spd 4k'}
 UNSH = {'1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*','9':'(','0':')','-':'_','=':'+','[':'{',']':'}','\\':'|',';':':',"'":'"','`':'~',',':'<','.':'>','/':'?'}
-NAMES = {1:'Nav', 2:'Fn', 3:'Lighting'} if MODE == 'master' else {1:'Nav', 2:'Symbols', 3:'System'} if MODE == 'symbols' else {1:'L1', 2:'L2', 3:'L3'}
+NAMES = {1:'Nav', 2:'Fn', 3:'Lighting'} if MODE == 'master' else {1:'Nav', 2:'Symbols', 3:'System'} if MODE in ('symbols', 'mouse') else {1:'L1', 2:'L2', 3:'L3'}
 # The master has Nav on 1 and Fn on 2; the old keymap's Fn-like layer was 1, so compare across that swap.
 CMP_LAYER = [0, 2, 1, 3] if MODE == 'master' else [0, 1, 2, 3]
 def mods(m):
@@ -79,6 +80,7 @@ def label(v):
     if v == 0: return ('', '', 'none', '')
     if v == 1: return ('', '', '', '')
     if v in SPECIAL: return (SPECIAL[v], '', 'act', '')
+    if v in MOUSE: return (MOUSE[v], '', 'act', '')
     if 0x7700 <= v < 0x7720: return (f'M{v - 0x7700}', 'macro', 'act', '')
     if v < 0x100:
         b = BASIC.get(v, f'0x{v:02x}')
@@ -134,6 +136,12 @@ if MODE == 'symbols':
 <b>Orange outline</b> = changed from the board's old keymap. Same as the master and the Symbols branch on the Neo65: home row mods (A ⇧, S ⌃, D ⌥, F ⌘ / J ⌘, K ⌥, L ⌃, ; ⇧), Hyper on Caps, Enter, G and H,
 Nav on Space (arrows left, numpad right). <b>Symbols</b>: hold Space and roll the thumb onto the left ⌘ (⌘ first and then Space is still ⌘ + Nav), or hold Caps or Enter (tapped, they're still Enter); hold them a moment before the symbol, because plain VIA can't set Hold On Other Key Press.
 <b>System</b>: F-keys, media, Ins, Del, the HHKB arrows on [ ; ' /, Vol + on Right Shift, Mute and Vol − on the right ⌘ and ⌥. The bottom row keeps ⌃ ⌥ ⌘ on both sides of the 7U Space.'''
+elif MODE == 'mouse':
+    head = 'Cipulot EC 60 · master keymap with the mouse layer'
+    body = (board(0, 'Base', 'always on', {}) + board(3, 'System + mouse', 'hold Fn (right of Right Shift)', {(3, 14): 'Fn'}))
+    notes = '''<b>Orange outline</b> = new: the master mouse layer (MOUSE.md) on System, the same keys as the Waffling60. Nav and Symbols are unchanged.
+<b>Move</b> W A S D. <b>Wheel</b> Q / E up and down, Z / C left and right. <b>Click</b>: Space and F or J left, K right, G middle (one 7U Space, so no right-click thumb).
+<b>Speed</b> U I O = 1k / 2k / 4k while held; the stock firmware can't latch a tapped speed. The HHKB arrows, media and F-keys stay where they were.'''
 else:
     head = 'Cipulot EC 60 · current keymap'
     body = ''.join(board(l, ['Base', 'Layer 1', 'Layer 2', 'Layer 3'][l], '', {}) for l in range(4))

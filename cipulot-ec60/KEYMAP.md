@@ -36,3 +36,16 @@ separately with VIA command 0x03 0x02). Sheets: `python3 tools/gen_print.py KEYM
 
 The VIA raw matrix read (`../layer-overlay/tools/matrix-watch.cjs`) showed no presses on this board in a 40 s
 try (2026-12-09; untested whether the firmware answers it or the presses were missed). The Fn spot (3,14) came from the VIA definition and the old keymap instead.
+
+## The master mouse layer (written over VIA 2026-12-18)
+
+The master mouse layer (`../MOUSE.md`) is on System (hold Fn), the same keys as the Waffling60. The stock firmware
+already has mouse keys, so it was a VIA write with no flash. Built by `tools/build_mouse.py` from a fresh dump
+(`cipulot-ec60-mouse-target.json`); before: `backup/cipulot-ec60-via-before-mouse-2026-12-18.json` (identical to the
+2026-12-09 Symbols readback); after: `backup/cipulot-ec60-via-mouse-2026-12-18.json`, 0 mismatches against the target.
+Picture: `KEYMAP-mouse.pdf` (orange = new).
+
+- Move W A S D; wheel Q / E up and down, Z / C left and right.
+- Clicks: Space and F or J left, K right, G middle. One 7U Space, so no right-click thumb.
+- Speeds U I O (KC_ACL0-2, 1k / 2k / 4k) work only while held: the stock firmware can't latch a tapped speed.
+- The HHKB arrows, media keys and F-keys stay where they were.
