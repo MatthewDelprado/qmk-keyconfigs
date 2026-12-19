@@ -58,3 +58,18 @@ This is the current keymap. The board was changed by hand, so `tools/build_symbo
 - Readback: `backup/corne-v4-vial-mouse-2026-12-11.json`; picture `KEYMAP-mouse.pdf`
   (`python3 tools/gen_print.py backup/corne-v4-vial-mouse-2026-12-11.json KEYMAP-mouse.html mouse`).
   Put it back from `qk-alice/tools` with `VID=0x4653 PID=0x0004 ROWS=8 COLS=7 node apply.cjs ../../corne-v4/backup/corne-v4-vial-mouse-2026-12-11.json`.
+
+## The master mouse layer (written over Vial 2026-12-17)
+
+The current keymap. Mouse (layer 4) now follows `../MOUSE.md`:
+- **Hold:** the right outer home key (tap: Enter). It held Hyper; Hyper stays on G, H and Esc. The right outer thumb
+  still taps Enter and holds Mouse too.
+- **Clicks:** left Space thumb = left click, right Space thumb = right click, J left, K right, G middle. L passes through
+  (it was middle click).
+- Unchanged: pointer E S D F, wheel W R / X V, speed steps Accel 0 / 1 / 2 on U I O.
+- **Not done:** speeds that a tap sets and keeps. That needs the firmware from commit 39c66cc (reverted in 4c844d4)
+  flashed to both halves, which wipes the keymap; put this one back afterwards with `apply.cjs`. Until then U I O
+  work only while held.
+- Built by `tools/build_mouse.py` from the board's dump (`backup/corne-v4-vial-before-mouse-2026-12-17.json`) into
+  `corne-v4-mouse-target.json`; readback `backup/corne-v4-vial-mouse-2026-12-17.json` (matches); picture `KEYMAP-mouse.pdf`
+  (`python3 tools/gen_print.py backup/corne-v4-vial-mouse-2026-12-17.json KEYMAP-mouse.html mouse`), proposal `PROPOSAL-mouse.png`.

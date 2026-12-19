@@ -51,7 +51,7 @@ SPECIAL = {0x7c00:'Boot', 0x7c77:'Lower', 0x7c78:'Raise', 0x7820:'RGB', 0x7821:'
 UNSH = {'1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*','9':'(','0':')','-':'_','=':'+','[':'{',']':'}','\\':'|',';':':',"'":'"','`':'~',',':'<','.':'>','/':'?'}
 MACRO = {0x7700: '⌘ ⌘', 0x7701: '⇧ ⇧'} if MODE in ('split', 'symbols') else {}
 NAMES = {1:'Nav', 2:'Fn', 3:'Lighting'} if MODE in ('master', 'split') else {1:'Nav', 2:'Symbols', 3:'System'} if MODE == 'symbols' \
-    else {1:'Nav', 2:'Symbols', 3:'System', 4:'Mouse'} if MODE == 'mouse' else {1:'L1', 2:'L2', 3:'L3', 4:'L4', 5:'L5'}
+    else {1:'Nav', 2:'Symbols', 3:'System', 4:'Mouse'} if MODE in ('mouse', 'mouse2') else {1:'L1', 2:'L2', 3:'L3', 4:'L4', 5:'L5'}
 def mods(m):
     if m & 0x0f == 0x0f: return 'Hyper'
     return ''.join(s for b, s in ((1,'⌃'),(2,'⇧'),(4,'⌥'),(8,'⌘')) if m & b)
@@ -138,12 +138,20 @@ elif MODE == 'mouse':
             + board(2, 'Symbols', 'hold both inner thumbs (Space)', {(3, 5): 'Space', (7, 5): 'Space'})
             + board(3, 'System', 'hold the right Space thumb, the left outer home key, then the left Space thumb',
                     {(7, 5): 'Space', (1, 0): 'Enter', (3, 5): 'Space'})
-            + board(4, 'Mouse', 'hold the right outer thumb (Enter)', {(7, 3): 'Enter'}))
+            + board(4, 'Mouse', 'hold the right outer home key (Enter), or the right outer thumb', {(5, 0): 'Enter'}))
     notes = '''<b>Small text</b> is the hold action; the corner legend is what Shift + that key types. Dashed keys pass through to Base.
 Thumbs, edited by hand in Vial (read off the board 2026-12-11), left to right: Esc, ⌘, Space / Nav | Space / Nav, ⌘, Enter / Mouse.
 With one Space thumb held for Nav, the other taps Backspace and holds Symbols. On Nav, the left outer key and the right outer home key also tap Enter and hold Symbols.
-System is the left Space thumb pressed on Symbols. <b>Mouse</b> keeps the Nav cluster's shape: the pointer on E S D F, the wheel on W R (up, down) and X V (left, right),
-left click on G and J, right click on K, middle click on L, and the speed steps (Accel 0, 1, 2) on U I O.'''
+System is the left Space thumb pressed on Symbols. <b>Mouse</b> (the master mouse layer since 2026-12-17) is held on the right outer home key (tap: Enter), so both thumbs click:
+left Space thumb = left click, right Space thumb = right click; J left, K right, G middle. The pointer is on E S D F, the wheel on W R (up, down) and X V (left, right), and the speed steps (Accel 0, 1, 2, while held) on U I O.'''
+elif MODE == 'mouse2':
+    head = 'Corne v4 · the master mouse layer (2026-12-17)'
+    body = (board(0, 'Base', 'always on', {})
+            + board(4, 'Mouse', 'hold the right outer home key (Enter), or the right outer thumb', {(5, 0): 'Enter'}))
+    notes = '''<b>Small text</b> is the hold action. Dashed keys pass through to Base. Nav, Symbols and System are unchanged.
+<b>Mouse</b> follows the master (MOUSE.md): hold it with the right pinky on the outer home key (tap: Enter; it held Hyper, which stays on G, H and Esc),
+so both thumbs are free: left Space thumb = left click, right Space thumb = right click. The pointer stays on E S D F, the wheel on W R and X V,
+J left click, K right click, G middle click, and the speed steps on U I O. The right outer thumb still taps Enter and holds Mouse too.'''
 else:
     head = 'Corne v4 · current keymap (as it arrived)'
     held = {1: {(3, 4): 'Lower'}, 2: {(7, 4): 'Raise'}, 3: {(3, 4): 'Lower', (7, 4): 'Raise'}}
