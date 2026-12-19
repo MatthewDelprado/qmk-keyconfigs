@@ -7,7 +7,8 @@ Shift, split 2.25U / 1U / 2.75U space). Rows: Tab Q-P Bksp | Caps A-L Enter | Sh
 
 Its own tweaks on the master:
 - Base: no Fn key, so the 1U key between the Spaces taps Enter and holds System (the user's call, 2026-12-19: the
-  bottom-right key stays ⌃). Right Shift and the right ⌘ ⌥ ⌃ are plain. No ; key, so no ⇧ on the right home row.
+  bottom-right key stays ⌃). Since 2026-12-19 our own firmware (qmk/keymaps/matt) puts SYS_TT there instead: hold,
+  or tap to lock System; this script still builds the VIA keymap the firmware's layers were made from. Right Shift and the right ⌘ ⌥ ⌃ are plain. No ; key, so no ⇧ on the right home row.
 - Nav: + (the master's ; spot) goes on the Bksp key, = (the master's / spot) on the right ⌥. Bksp is the other Space.
 - Symbols: ^ on the Bksp key (the master's ] spot), ~ on Caps (the master's ; spot), as on the Agar Mini.
   ; : ' " / ? are on Symbols only (B C G H U ,), where the master has them.
