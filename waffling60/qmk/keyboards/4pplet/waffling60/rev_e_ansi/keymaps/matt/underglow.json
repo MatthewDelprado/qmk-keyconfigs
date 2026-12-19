@@ -1,0 +1,97 @@
+{
+    "_comment": [
+        "Underglow presets. Edit, then `qmk compile` — gen_underglow.py turns this into underglow_presets.h.",
+        "Colours are [hue, saturation] on QMK's 0–255 scale; a colour can be a name from `colors` or a literal pair.",
+        "brightness is a percentage. Layers are 0 Base, 1 Nav, 2 Symbols, 3 System (the master keymap's Symbols branch).",
+        "Effects: solid {color, brightness} · rainbow {brightness} · spin {colors: [a, b] or [a, b, c], brightness, period_ms, blend}. blend is the percent of each colour's slice spent fading into the next (default 100; lower keeps colours crisper). fade: mix (default, hues blend) or black (each colour dims to dark before the next rises).",
+        "Any layer can add pulse {color, brightness}: each keypress sends a ring of that colour out from the key. A pulse dimmer than the layer makes a dark ring.",
+        "led_positions: where each of the 17 LEDs sits, in quarter-key units (x 0–60 left→right, y 0–20 top→bottom); [255, 255] = kept dark.",
+        "They run clockwise around the edge from Caps. LED 9 (lower right edge) is estimated; LED 16 is the Caps Lock LED, not fitted on hotswap.",
+        "pulse_timing and layer_transition speeds are quarter-keys per second; widths are quarter-keys.",
+        "layer_transition: changing layer ripples the new colours out from the key that changed it. speed 0 = instant.",
+        "Fn+Z re-runs calibration and types out a new led_positions line to paste here."
+    ],
+
+    "active": "teal purple pink spin",
+
+    "led_positions": [
+        [3, 6], [2, 2], [14, 2], [22, 2], [30, 2], [38, 2], [46, 2], [58, 2], [56, 10],
+        [56, 14], [52, 18], [38, 18], [30, 18], [22, 18], [13, 18], [4, 14], [255, 255]
+    ],
+
+    "colors": {
+        "teal": [125, 255],
+        "teal_light": [125, 200],
+        "purple": [208, 255],
+        "purple_light": [200, 220],
+        "blue": [170, 255],
+        "pink": [243, 230]
+    },
+
+    "pulse_timing": {
+        "speed": 80,
+        "width": 10,
+        "life_ms": 1000
+    },
+
+    "layer_transition": {
+        "speed": 240,
+        "width": 8
+    },
+
+    "presets": {
+        "teal purple pulse": {
+            "layers": [
+                {"effect": "solid", "color": "teal", "brightness": 20, "pulse": {"color": "teal_light", "brightness": 100}},
+                {"effect": "solid", "color": "purple", "brightness": 20, "pulse": {"color": "purple_light", "brightness": 100}},
+                {"effect": "rainbow", "brightness": 100},
+                {"effect": "solid", "color": "blue", "brightness": 100}
+            ]
+        },
+
+        "teal purple spin": {
+            "layers": [
+                {"effect": "spin", "colors": ["teal", "purple"], "brightness": 100, "period_ms": 4000},
+                {"effect": "solid", "color": "teal", "brightness": 50, "pulse": {"color": "teal_light", "brightness": 100}},
+                {"effect": "solid", "color": "purple", "brightness": 50, "pulse": {"color": "purple_light", "brightness": 100}},
+                {"effect": "solid", "color": "teal", "brightness": 50, "pulse": {"color": "teal_light", "brightness": 100}}
+            ]
+        },
+
+        "teal purple spin dim": {
+            "layers": [
+                {"effect": "spin", "colors": ["teal", "purple"], "brightness": 100, "period_ms": 4000},
+                {"effect": "solid", "color": "teal", "brightness": 100, "pulse": {"color": "teal", "brightness": 10}},
+                {"effect": "solid", "color": "purple", "brightness": 100, "pulse": {"color": "purple", "brightness": 10}},
+                {"effect": "solid", "color": "teal", "brightness": 100, "pulse": {"color": "teal", "brightness": 10}}
+            ]
+        },
+
+        "teal purple spin cross": {
+            "layers": [
+                {"effect": "spin", "colors": ["teal", "purple"], "brightness": 100, "period_ms": 4000},
+                {"effect": "solid", "color": "teal", "brightness": 100, "pulse": {"color": "purple", "brightness": 100}},
+                {"effect": "solid", "color": "purple", "brightness": 100, "pulse": {"color": "teal", "brightness": 100}},
+                {"effect": "solid", "color": "teal", "brightness": 100, "pulse": {"color": "purple", "brightness": 100}}
+            ]
+        },
+
+        "teal purple spin pink": {
+            "layers": [
+                {"effect": "spin", "colors": ["teal", "purple"], "brightness": 100, "period_ms": 4000},
+                {"effect": "solid", "color": "teal", "brightness": 100, "pulse": {"color": "purple", "brightness": 100}},
+                {"effect": "solid", "color": "purple", "brightness": 100, "pulse": {"color": "teal", "brightness": 100}},
+                {"effect": "solid", "color": "pink", "brightness": 100, "pulse": {"color": "teal", "brightness": 100}}
+            ]
+        },
+
+        "teal purple pink spin": {
+            "layers": [
+                {"effect": "spin", "colors": ["teal", "purple", "pink"], "brightness": 100, "period_ms": 4000, "blend": 100, "fade": "black"},
+                {"effect": "solid", "color": "teal", "brightness": 100, "pulse": {"color": "purple", "brightness": 100}},
+                {"effect": "solid", "color": "purple", "brightness": 100, "pulse": {"color": "teal", "brightness": 100}},
+                {"effect": "solid", "color": "pink", "brightness": 100, "pulse": {"color": "teal", "brightness": 100}}
+            ]
+        }
+    }
+}
