@@ -1,0 +1,249 @@
+{
+ "intro": "One layout rolled out to every board. Fn is split in two: a Symbols layer you reach from Nav, and a System layer on the Fn key, which also carries the mouse. Boards keep their own extras (number row, arrows, media) around this core.",
+ "changes": [
+  {
+   "date": "2026-12-18",
+   "text": "On one-Space boards the Space bar left-clicks on the mouse layer (MOUSE.md)."
+  },
+  {
+   "date": "2026-12-17",
+   "text": "The master mouse layer: move on the Nav arrow keys (W A S D), wheel on Q E and Z C, the Space thumbs click, F J left, K right, G middle, speeds on U I O. Held on a key that leaves both thumbs free."
+  },
+  {
+   "date": "2026-12-17",
+   "text": "The rules for every board written down on this page."
+  },
+  {
+   "date": "2026-12-15",
+   "text": "On boards with no ' or / key, System's arrows move one column left, onto P L ; ."
+  },
+  {
+   "date": "2026-12-07",
+   "text": "On one-Space boards, Symbols is Space then a roll onto the left ⌘."
+  },
+  {
+   "date": "2026-11-29",
+   "text": "Fn split in two: Symbols (reached from Nav) and System (Fn held)."
+  },
+  {
+   "date": "2026-11-25",
+   "text": "The master keymap first rolled out (Kara, Agar Mini, Dropbear, Corne)."
+  }
+ ],
+ "fleet": [
+  {
+   "id": "kara",
+   "view": "hhkb",
+   "name": "Rama Kara",
+   "kind": "60% HHKB",
+   "fw": "our own QMK build",
+   "dir": "rama-kara",
+   "checked": "2026-12-14",
+   "sym": [
+    "ok",
+    "Since 2026-12-14. The master is drawn on this board."
+   ],
+   "mouse": [
+    "no",
+    "Not yet: System's lighting keys sit where the mouse keys go."
+   ],
+   "open": [
+    "Where the mouse layer goes (its own layer, or move the lighting)"
+   ],
+   "desc": "Rama Works Kara: the master's own board. Our own QMK build with Flow Tap 150 and a reactive ripple; System carries the lighting controls on Q to K and Z X."
+  },
+  {
+   "id": "waffling60",
+   "view": "waffling60",
+   "name": "Waffling60",
+   "kind": "60% HHKB, 3u + 1u + 3u space",
+   "fw": "our own QMK build",
+   "dir": "waffling60",
+   "checked": "2026-12-18",
+   "sym": [
+    "ok",
+    "Since 2026-12-17"
+   ],
+   "mouse": [
+    "ok",
+    "Flashed 2026-12-17, speeds tap to set or hold"
+   ],
+   "src": [
+    "warn",
+    "4 Base keys changed by hand after the flash; keymap.c still has the old ones, so a reflash would undo them",
+    "Matches its source"
+   ],
+   "open": [
+    "Bottom-right keys to match the keycaps",
+    "The key between the Spaces does nothing (was Enter, hold System)",
+    "The key right of = is dead (maybe a 2u Backspace on Del)"
+   ]
+  },
+  {
+   "id": "chopper",
+   "view": "chopper",
+   "name": "HIBI Chopper",
+   "kind": "40%, 2.25u + 1u + 2.75u space",
+   "fw": "our own QMK build, VIA on",
+   "dir": "wt45-h1",
+   "checked": "2026-12-19",
+   "sym": [
+    "ok",
+    "Since 2026-12-19"
+   ],
+   "mouse": [
+    "ok",
+    "Since 2026-12-19. Tap the key between the Spaces to lock System (both Spaces click), tap again to unlock; speeds tap to set or hold"
+   ],
+   "open": [],
+   "link": "https://claude.ai/artifact/Txd12aRppn9zpvgmpzBPtG"
+  },
+  {
+   "id": "ec60",
+   "view": "ec60",
+   "name": "Cipulot EC 60",
+   "kind": "60% tsangan, 7u Space",
+   "fw": "stock Cipulot firmware, VIA",
+   "dir": "cipulot-ec60",
+   "checked": "2026-12-18",
+   "sym": [
+    "ok",
+    "Since 2026-12-09"
+   ],
+   "mouse": [
+    "ok",
+    "Since 2026-12-18, Space left-clicks; speeds only while held"
+   ],
+   "open": []
+  },
+  {
+   "id": "agar",
+   "view": "agar",
+   "name": "Agar Mini",
+   "kind": "40%, split space",
+   "fw": "ZMK, our own build",
+   "dir": "agar-mini",
+   "checked": "2026-12-17",
+   "sym": [
+    "ok",
+    "Since 2026-12-15"
+   ],
+   "mouse": [
+    "ok",
+    "Since 2026-12-17: the reference board, speeds tap to set or hold"
+   ],
+   "open": []
+  },
+  {
+   "id": "corne",
+   "view": "corne",
+   "name": "Corne v4",
+   "kind": "split, 3 thumbs a side",
+   "fw": "Vial, our own build",
+   "dir": "corne-v4",
+   "checked": "2026-12-17",
+   "sym": [
+    "ok",
+    "Since 2026-11-29"
+   ],
+   "mouse": [
+    "ok",
+    "Since 2026-12-17, its own Mouse layer on the right pinky; speeds only while held"
+   ],
+   "open": [
+    "Tap-to-set speeds need the 39c66cc firmware on both halves"
+   ]
+  },
+  {
+   "id": "neoergo",
+   "view": "neoergo",
+   "name": "Neo Ergo",
+   "kind": "Alice, split space",
+   "fw": "Neo Studio firmware, VIA",
+   "dir": "neo-ergo",
+   "checked": "2026-11-29",
+   "sym": [
+    "ok",
+    "Since 2026-11-29"
+   ],
+   "mouse": [
+    "no",
+    "Not yet"
+   ],
+   "open": []
+  },
+  {
+   "id": "qkalice",
+   "view": "qkalice",
+   "name": "QK Alice Duo",
+   "kind": "Alice, wireless split",
+   "fw": "Qwertykeys firmware 1.0.6, VIA",
+   "dir": "qk-alice",
+   "checked": "2026-12-07",
+   "sym": [
+    "ok",
+    "Since 2026-12-07"
+   ],
+   "mouse": [
+    "no",
+    "Not yet"
+   ],
+   "open": []
+  },
+  {
+   "id": "neo65",
+   "view": "neo65",
+   "name": "Neo65",
+   "kind": "65%, one Space",
+   "fw": "Neo Studio firmware, VIA",
+   "dir": "neo65",
+   "checked": "2026-12-07",
+   "sym": [
+    "ok",
+    "Since 2026-12-07"
+   ],
+   "mouse": [
+    "no",
+    "Not yet"
+   ],
+   "open": []
+  },
+  {
+   "id": "dropbear",
+   "view": null,
+   "name": "Dropbear60",
+   "kind": "60% tsangan",
+   "fw": "our own QMK build",
+   "dir": "dropbear60",
+   "checked": "2026-11-25",
+   "sym": [
+    "no",
+    "Still the older single Fn layer (symbols, arrows and media together)"
+   ],
+   "mouse": [
+    "no",
+    "Not yet"
+   ],
+   "open": [],
+   "desc": "Runs the master as it was on 2026-11-25: one Fn layer with the symbols, HHKB arrows and media, Nav on Space. No Symbols / System split yet."
+  }
+ ],
+ "drawn": {
+  "ec60": {
+   "dump": "cipulot-ec60/backup/cipulot-ec60-via-mouse-2026-12-18.json",
+   "desc": "Drawn from the board's readback. Split Backspace gives \\ and Del their master spots; the 7u bottom row keeps ⌃ ⌥ ⌘ on both sides. One Space: Symbols is Space then the left ⌘, or Caps or Enter held. System has the master's F-keys, media and HHKB arrows (no lighting), Vol + on Right Shift, Mute and Vol − on the right ⌘ ⌥, and the mouse: Space left-clicks."
+  },
+  "chopper": {
+   "dump": "wt45-h1/backup/wt45-h1-via-firmware-2026-12-19.json",
+   "desc": "Drawn from the board's readback. No ; ' / [ ] keys and no Fn key: System is on the 1u key between the Spaces: hold it, or tap to lock System on and tap again to unlock (our own firmware), and the bottom-right key stays ⌃. No ⇧ on the right home row. ; : ' \" / ? are on Symbols only; ^ and ~ sit on Bksp and Caps there, + and = on Nav's Bksp and right ⌥. System arrows on P L . Enter, no F-keys."
+  },
+  "qkalice": {
+   "dump": "qk-alice/backup/qk-alice-via-symbols-2026-12-07.json",
+   "desc": "Drawn from the board's readback. Same layers as the Neo Ergo. The left column's ⏯ also holds System; Info (the battery level in wireless mode) is Fn plus either Space; the two Split RGB keys beside G and H and the top-middle media keys stay as they were."
+  },
+  "waffling60": {
+   "dump": "waffling60/backup/waffling60-via-2026-12-18-found.json",
+   "desc": "Drawn from what was on the board on 2026-12-18. Both Spaces hold Nav and the other then taps Backspace and holds Symbols; Fn holds System, which carries the mouse (tap-to-set speeds) and LED calibration on B. Right Shift and the keys right of the space are plain ⇧ ⌘ ⌃ (set by hand), the far-right key still taps → and holds ⌃, and the 1u key between the Spaces does nothing."
+  }
+ }
+}
